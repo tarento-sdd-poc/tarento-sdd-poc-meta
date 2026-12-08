@@ -1,0 +1,58 @@
+apiVersion: launchpad/v1
+kind: GovernanceConfig
+
+# Day 1: meta repo only.
+# Add app repos incrementally (Day N) by adding repo blocks.
+org: tarento-sdd-poc
+
+stack_profiles:
+  meta-pm: Programme management meta repo
+  # Add a stack for each technology profile you use; each needs a harness profile.
+  # python-backend: Python / FastAPI microservice
+  # nextjs-frontend: Next.js frontend or BFF
+  # terraform-iac: Terraform infrastructure-as-code
+
+# One team per decider of the pinned delivery contract (delivery_roles in the
+# harness config binds them); init-client creates each team, adds its members
+# and grants it write access on the repos that list it.
+teams:
+  - name: tarento-sdd-poc-intent
+    description: "Signs: intent-decider"
+    privacy: closed
+    members: ["devendra-tarento"]
+  - name: tarento-sdd-poc-design
+    description: "Signs: design-decider"
+    privacy: closed
+    members: ["devendra-tarento"]
+  - name: tarento-sdd-poc-release
+    description: "Signs: release-decider"
+    privacy: closed
+    members: ["devendra-tarento"]
+  - name: tarento-sdd-poc-housekeeping
+    description: "Signs: housekeeping-decider"
+    privacy: closed
+    members: ["devendra-tarento"]
+
+repos:
+  tarento-sdd-poc-meta:
+    stack: meta-pm
+    role: meta
+    teams: [tarento-sdd-poc-intent, tarento-sdd-poc-design, tarento-sdd-poc-release, tarento-sdd-poc-housekeeping]
+    visibility: public
+    description: "Meta repo of tarento-sdd-poc"
+
+# Enforcement profile (from the contract's enforcement_profiles): github —
+# GitHub enforces the contract's rulesets; mandate — Mandate decides gates.
+profile: github
+
+# Branch names for the contract's branch roles (integration, release). Branch
+# rules come from the contract's rulesets (launchpad apply-rulesets).
+policy:
+  default_branch: main
+  integration_branch: develop
+
+project_board:
+  enabled: true
+  name: "tarento-sdd-poc"
+  number: 1
+  url: https://github.com/orgs/tarento-sdd-poc/projects/1

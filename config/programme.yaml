@@ -1,0 +1,8 @@
+apiVersion: launchpad/v1
+kind: Programme
+programme: tarento-sdd-poc
+programme_slug: tarento-sdd-poc
+org: tarento-sdd-poc
+meta_repo: tarento-sdd-poc-meta
+forge:
+  provider: github

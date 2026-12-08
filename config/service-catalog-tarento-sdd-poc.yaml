@@ -1,0 +1,30 @@
+apiVersion: launchpad/v1
+kind: ServiceCatalog
+
+# Required — at least one service must be listed.
+# Day 1: only the meta repo is live.
+# Promote app repos from 'planned' to 'live' once they are scaffolded.
+org: tarento-sdd-poc
+
+services:
+  tarento-sdd-poc-meta:
+    stack: meta-pm
+    description: Meta repo
+    status: live
+    teams: [tarento-sdd-poc-intent, tarento-sdd-poc-design, tarento-sdd-poc-release, tarento-sdd-poc-housekeeping]
+    links:
+      repo: https://github.com/tarento-sdd-poc/tarento-sdd-poc-meta
+
+  # ─── Day-N examples (uncomment when the repo is live) ───────────────────
+  #
+  # <slug>-api:
+  #   stack: python-backend
+  #   description: Core platform microservice
+  #   status: planned
+  #   teams: [<team>]
+  #
+  # <slug>-web:
+  #   stack: nextjs-frontend
+  #   description: Web UI
+  #   status: planned
+  #   teams: [<team>]
