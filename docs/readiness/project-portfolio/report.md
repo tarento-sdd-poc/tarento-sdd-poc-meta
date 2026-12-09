@@ -27,29 +27,30 @@ Catalogue seams only. `config/service-catalog-tarento-sdd-poc.yaml` lists only t
 | Q1 | Who maintains records, and do maintainers see client names? | A — maintainers drawn only from the cleared tier | candidate 1 — folded (PDC-12) |
 | Q2 | Keep a reference list of client projects to count coverage? | B — keep it without the client name | candidate 1 — folded (PDC-07) |
 | Q3 | When is the main claim tested? | B — accept untested; confirm at release | candidate 1 — folded (PDC-13) |
-| Q4 | Should the usage log keep what people type into search? | A — stop keeping search text; keep role, event type, filters, project opened, time | candidate 1 — not yet folded (REQ-15, PDC-05, nfr Privacy, exposures) |
+| Q4 | Should the usage log keep what people type into search? | A — no search text in the log | candidate 1 — folded (PDC-14, REQ-15) |
+| Q5 | What may the reference list carry to name a project? | A — project key, status, as-of date only; no project name | candidate 1 — not yet folded (REQ-17, CTR-02, PDC-07, nfr Data flows, data_flows) |
 
 ## eval
 
-Round 2. Round 1's Q1–Q3 are now decisions in the candidate; R4, R6, R8 and V5 from round 1 are resolved.
+Round 3. Round 2's R5, V4 (usage log) and H1 (usage log, `lands_in`) are resolved: REQ-17 now covers loading the reference list, and Q4 is folded as PDC-14.
 
 ### Candidate 1
 
 | Row | Verdict | Evidence |
 |---|---|---|
 | R1 | PASS | why-now: "knowledge of closed projects decays as their teams leave"; no decision named as the reason |
-| R2 | PASS | CAP-03 → REQ-07..10; CAP-05 → REQ-14, REQ-15; every REQ cites a CAP |
+| R2 | PASS | CAP-05 → REQ-14, REQ-15, REQ-17; every REQ cites a CAP |
 | R3 | PASS | REQ-16: "at 10 s it becomes a failure message with a retry" |
-| R4 | PASS | REQ-16 covers a slow or failing record open; REQ-04 covers search; REQ-10 covers save ("failure message" at 10 s) |
-| R5 | FAIL (material) | CTR-02: "Only delivery leadership and app administrators can load it" — no REQ, actor row or negative path covers loading the reference list (unauthorized loader, invalid rows, replace) |
+| R4 | PASS | REQ-17 covers invalid rows, unauthorized loader and reload; REQ-04, REQ-10, REQ-16 carry a 10 s waiting bound |
+| R5 | PASS | REQ-17: "anyone else tries to … direct attempts are refused" |
 | R6 | PASS | CTR-01 provider "Company directory (IT)"; CTR-02 provider "PMO or finance project records (external system)" |
 | R7 | PASS | nfr: all eight areas specified; "Migration / compatibility: N/A — there is no prior system" |
-| R7a | PASS | nfr Untrusted input: "reference-list rows are validated (CTR-02)" |
+| R7a | PASS | nfr Untrusted input: "reference-list rows are validated, including that a project name carries no client name (CTR-02, REQ-17)" |
 | R7b | PASS | nfr Data flows table declares four flows with who, kept, basis |
-| R8 | PASS | ASM-01 status "overridden — the PM accepts the risk (PDC-13)"; ASM-04 confirm by "Delivery leadership, prd gate" |
+| R8 | PASS | ASM-01 "overridden — the PM accepts the risk (PDC-13)"; ASM-04 confirm by "Delivery leadership, prd gate" |
 | R9 | PASS | OPQ-02 owner PM, blocking no, required-by spec, default 400 days |
 | R10 | PASS | non-goals: "Adjacent live PRDs: none" |
-| R11 | PASS | REQ-01 "Matching complete records are listed with industry, domain, stack" |
+| R11 | PASS | REQ-01 "Matching complete records are listed with industry, domain, stack…" |
 | R12 | PASS | REQ-02 inference through search; REQ-06 shared direct link |
 | R13 | FAIL (not material) | seams: "App repo not yet in the service catalog (OPQ-03)" |
 | R14 | PASS | CAP-01 JRN-01, JRN-02 … all five JRN ids defined |
@@ -58,28 +59,28 @@ Round 2. Round 1's Q1–Q3 are now decisions in the candidate; R4, R6, R8 and V5
 | Row | Verdict | Evidence |
 |---|---|---|
 | V1 | PASS | REQ text states conditions and observable results |
-| V2 | N/A | "Adjacent live PRDs: none"; docs/prd holds only this initiative |
+| V2 | N/A | "Adjacent live PRDs: none" |
 | V3 | PASS | REQ-14 "or 'coverage unknown' when no list is loaded" is bounded by its condition |
-| V4 | FAIL (critical) | PDC-12 "no one outside the cleared tier sees a client name" vs REQ-15 "(role, event type, search text or project, time)" and nfr Privacy "Search text is free text and may contain names, so the log is visible only to the product owner and app administrators" |
-| V5 | PASS | Source column and "(outline)" labels are provenance; lint clean; no rule depends on them |
+| V4 | FAIL (critical) | PDC-07 "adds no exposure beyond the cleared tier" and CTR-02 "never the client name" vs REQ-17 "a project name containing a client name of any record": the list counts projects with no record yet, so for them nothing is checked and a client name reaches the product owner and administrators, against PDC-12 |
+| V5 | FAIL (should-fix) | shapes table "chosen (Q2)" cites a bare walk-time question id; no rule depends on it |
 | V6 | N/A | no red-team rival exists |
 
 | Row | Verdict | Evidence |
 |---|---|---|
-| H1 | FAIL (critical) | exposures[0] "client name and full project summary" (pre-sales, delivery leadership, project members) vs nfr Privacy / PDC-05 "Search text … visible only to the product owner and app administrators"; success.lands_in "pm-notes" vs prose "Adoption report (REQ-14)" |
+| H1 | FAIL (critical) | data_flows[3] "no client name" vs REQ-17: the rule is checked only against names of existing records |
 
-- **Item checks:** adjacent — none declared. Exposure 1 fails: the usage log keeps search text, pre-sales can type a client name into search, and the product owner and app administrators read the log (Q4 settles this as A). Exposures 2 and 3 hold. The four data flows and five untrusted inputs hold against the prose. Separately, manifest `success.lands_in` says "pm-notes" while the prose lands both measures in the in-app adoption report (REQ-14, REQ-15).
-- **Also for the revise (no PM decision needed):** a requirement for loading the reference list (R5); the project name on a loaded row is stated never to be the client name but nothing checks it, although the product owner and administrators can see the list — validate it the way REQ-08 validates the anonymised summary.
-- **Material FAILs:** 1 (R5). **Critical:** 2 (V4, H1). Not material: R13. Lint: clean.
+- **Item checks:** adjacent — none declared. Exposure 1 (client name and full summary) fails: a reference-list project name can carry a client name to the product owner and administrators. Exposure 2 holds. Data flows 1–3 hold; data flow 4 (reference list) fails. Input checks hold except reference-list rows, which are "validated" only against names already in records.
+- **Resolved by Q5 (A), still to fold:** drop the project name from the list (key, status, as-of date only), reject rows by key, update REQ-17, CTR-02, PDC-07, nfr Untrusted input and Data flows, `data_flows` and `untrusted_input`.
+- **Also for the revise (no PM decision needed):** replace "chosen (Q2)" in the shapes table (V5); CTR-02's "report history" of earlier as-of dates has no REQ that shows it.
+- **Material FAILs:** 0. **Critical:** 2 (V4, H1). Not material: R13. Should-fix: V5. Lint: clean.
 - **Handover: no.**
 
 ### Recommendation
 
 Revise candidate 1, with these reasons:
 
-1. Candidate 1 has 1 material FAIL (R5) and 2 Critical (V4, H1), so handover is no.
-2. Q4 is answered (A: no search text in the usage log) and applies to candidate 1, but is not yet a decision in it (REQ-15, PDC-05).
-3. Candidate 1 has no requirement for loading the reference list (R5, CTR-02): who may load it, invalid rows, replacing it.
+1. Candidate 1 has 0 material FAILs but 2 Critical (V4, H1), so handover is no.
+2. Q5 is answered (A: the reference list carries no project name) and applies to candidate 1, but is not yet a decision in it (REQ-17, CTR-02, PDC-07, nfr Data flows).
 
 A red team is not run: handover is no, and the PM's answer folds into candidate 1 first.
 
@@ -88,7 +89,7 @@ A red team is not run: handover is no, and the PM's answer folds into candidate 
 ```json
 {
   "id": "project-portfolio",
-  "round": 2,
+  "round": 3,
   "history": [
     {
       "round": 1,
@@ -100,6 +101,16 @@ A red team is not run: handover is no, and the PM's answer folds into candidate 
         "R13",
         "V4",
         "V5",
+        "H1"
+      ]
+    },
+    {
+      "round": 2,
+      "action": "revise",
+      "failed": [
+        "R5",
+        "R13",
+        "V4",
         "H1"
       ]
     }
@@ -122,7 +133,7 @@ A red team is not run: handover is no, and the PM's answer folds into candidate 
         },
         "R2": {
           "verdict": "PASS",
-          "quote": "CAP-03 → REQ-07..10; CAP-05 → REQ-14, REQ-15; every REQ cites a CAP"
+          "quote": "CAP-05 → REQ-14, REQ-15, REQ-17; every REQ cites a CAP"
         },
         "R3": {
           "verdict": "PASS",
@@ -130,12 +141,11 @@ A red team is not run: handover is no, and the PM's answer folds into candidate 
         },
         "R4": {
           "verdict": "PASS",
-          "quote": "REQ-16 covers a slow or failing record open; REQ-04 covers search; REQ-10 covers save (\"failure message\" at 10 s)"
+          "quote": "REQ-17 covers invalid rows, unauthorized loader and reload; REQ-16, REQ-04, REQ-10 cover waiting with a 10 s bound"
         },
         "R5": {
-          "verdict": "FAIL",
-          "quote": "CTR-02: \"Only delivery leadership and app administrators can load it\" — no REQ, actor row or negative path covers loading the reference list (unauthorized loader, invalid rows, replace)",
-          "material": true
+          "verdict": "PASS",
+          "quote": "REQ-17 \"Delivery leadership or an app administrator loads or replaces the reference list; anyone else tries to … direct attempts are refused\""
         },
         "R6": {
           "verdict": "PASS",
@@ -148,7 +158,7 @@ A red team is not run: handover is no, and the PM's answer folds into candidate 
         },
         "R7a": {
           "verdict": "PASS",
-          "quote": "nfr Untrusted input: \"reference-list rows are validated (CTR-02)\""
+          "quote": "nfr Untrusted input: \"reference-list rows are validated, including that a project name carries no client name (CTR-02, REQ-17)\""
         },
         "R7b": {
           "verdict": "PASS",
@@ -199,17 +209,17 @@ A red team is not run: handover is no, and the PM's answer folds into candidate 
         "V3": {
           "verdict": "PASS",
           "severity": "none",
-          "quote": "REQ-14 \"or 'coverage unknown' when no list is loaded\" is bounded by its condition"
+          "quote": "REQ-14 \"or 'coverage unknown' when no list is loaded\" is bounded by its condition; no unbounded vague word"
         },
         "V4": {
           "verdict": "FAIL",
           "severity": "critical",
-          "quote": "PDC-12 \"no one outside the cleared tier sees a client name\" vs REQ-15 \"(role, event type, search text or project, time)\" and nfr Privacy \"Search text is free text and may contain names, so the log is visible only to the product owner and app administrators\""
+          "quote": "PDC-07 \"leaving the client name out adds no exposure beyond the cleared tier\" and CTR-02 \"the project name is the anonymised label, never the client name\" vs REQ-17 \"a project name containing a client name of any record\" — the list counts projects with no record yet, so for them nothing is checked and a client name reaches the product owner and administrators (PDC-12 \"no one outside the cleared tier sees a client name\")"
         },
         "V5": {
-          "verdict": "PASS",
-          "severity": "none",
-          "quote": "Source column and \"(outline)\" labels are provenance; lint clean; no rule depends on them"
+          "verdict": "FAIL",
+          "severity": "should-fix",
+          "quote": "shapes table: \"chosen (Q2)\" cites a bare walk-time question id; no rule depends on it"
         },
         "V6": {
           "verdict": "N/A",
@@ -219,7 +229,7 @@ A red team is not run: handover is no, and the PM's answer folds into candidate 
         "H1": {
           "verdict": "FAIL",
           "severity": "critical",
-          "quote": "exposures[0] \"client name and full project summary\" (pre-sales, delivery leadership, project members) vs nfr Privacy / PDC-05 \"Search text … visible only to the product owner and app administrators\"; success.lands_in \"pm-notes\" vs prose \"Adoption report (REQ-14)\""
+          "quote": "data_flows[3] \"reference list of client projects (key, name, status, as-of date; no client name)\" vs REQ-17 / CTR-02: the no-client-name rule is checked only against names of existing records, so it does not hold for projects without a record"
         }
       },
       "adjacent_checks": [],
@@ -227,20 +237,14 @@ A red team is not run: handover is no, and the PM's answer folds into candidate 
         {
           "what": "client name and full project summary",
           "holds": false,
-          "prose_id": "PDC-05",
-          "quote": "Search text is free text and may contain names, so the log is visible only to the product owner and app administrators"
+          "prose_id": "REQ-17",
+          "quote": "PDC-12 \"no one outside the cleared tier sees a client name\" vs a reference-list project name read by the product owner and administrators"
         },
         {
           "what": "industry, domain, tech stack, period, status and anonymised summary",
           "holds": true,
           "prose_id": "REQ-01",
           "quote": "Matching complete records are listed with industry, domain, stack, period, status and anonymised summary"
-        },
-        {
-          "what": "search text typed by other employees (in the usage log)",
-          "holds": true,
-          "prose_id": "PDC-05",
-          "quote": "Product owner and app administrators only"
         }
       ],
       "data_checks": [
@@ -259,18 +263,18 @@ A red team is not run: handover is no, and the PM's answer folds into candidate 
           "quote": "Their tier changes within 24 h"
         },
         {
-          "data": "usage events: role, event, search text or project, time; no user id",
+          "data": "usage events: role, event type, filters applied, project key opened, time; no user id, no search text",
           "to": "log",
           "holds": true,
           "prose_id": "REQ-15",
-          "quote": "A usage event (role, event type, search text or project, time) is kept with no user identifier"
+          "quote": "REQ-15 \"A usage event (role, event type, the filters applied, the project key opened, time) is kept with no user identifier and no search text\""
         },
         {
           "data": "reference list of client projects (key, name, status, as-of date; no client name)",
           "to": "server-store",
-          "holds": true,
-          "prose_id": "PDC-07",
-          "quote": "Keep a list without client name: project key, project name, status, as-of date"
+          "holds": false,
+          "prose_id": "REQ-17",
+          "quote": "a project name containing a client name of any record (any case) is rejected — nothing is checked for a project with no record"
         }
       ],
       "input_checks": [
@@ -290,7 +294,7 @@ A red team is not run: handover is no, and the PM's answer folds into candidate 
           "input": "search text",
           "holds": true,
           "prose_id": "PDC-10",
-          "quote": "Escape all maintainer and search text when shown"
+          "quote": "search text is escaped when shown back and is not stored (PDC-14)"
         },
         {
           "input": "directory roles and membership",
@@ -300,9 +304,9 @@ A red team is not run: handover is no, and the PM's answer folds into candidate 
         },
         {
           "input": "reference list rows",
-          "holds": true,
-          "prose_id": "CTR-02",
-          "quote": "Rows without a project key or with an unknown status are rejected and listed back to the loader"
+          "holds": false,
+          "prose_id": "REQ-17",
+          "quote": "a project name containing a client name of any record is rejected; a name not in any record passes"
         }
       ],
       "pending_decisions": []
@@ -315,15 +319,11 @@ A red team is not run: handover is no, and the PM's answer folds into candidate 
     "reasons": [
       {
         "id": "1",
-        "text": "candidate 1 has 1 material FAIL (R5) and 2 Critical (V4, H1), so handover is no"
+        "text": "candidate 1 has 0 material FAILs but 2 Critical (V4, H1), so handover is no"
       },
       {
         "id": "2",
-        "text": "Q4 is answered (A: no search text in the usage log) and applies to candidate 1, but is not yet a decision in it (REQ-15, PDC-05)"
-      },
-      {
-        "id": "3",
-        "text": "candidate 1 has no requirement for loading the reference list (R5, CTR-02): who may load it, invalid rows, replacing it"
+        "text": "Q5 is answered (A: the reference list carries no project name) and applies to candidate 1, but is not yet a decision in it (REQ-17, CTR-02, PDC-07, nfr Data flows)"
       }
     ]
   },

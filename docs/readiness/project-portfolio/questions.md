@@ -67,3 +67,20 @@
 - answer: A — Stop keeping search text. The log keeps role, event type, the filters used, the project opened and the time. Still no user id.
 - round: 1
 - applies-to: 1
+
+## Q5 of 5 — What may the reference list carry to name a project?
+
+- question: Should the coverage reference list keep a project name column, given the only guard against a client name in it cannot work for projects that have no record yet?
+- scenario: Decision PDC-07 (keep a reference list of client projects to count coverage) keeps a list of client projects from the last 5 years as the coverage denominator. It carries project key, project name, status and as-of date, "no client name". The product owner and app administrators can read the list, and both sit outside the cleared tier set by decision PDC-12 (who maintains records, and whether maintainers see client names). Requirement REQ-17 (load the reference list) rejects a row only if its project name contains "a client name of any record". But the list exists to count projects that do not have a complete record yet, and most of the 5-year backfill has no record at all. For those rows there is no client name to compare against, so a PMO export name like "Acme Bank payments revamp" passes straight through. The candidate states "no client name" in the data flows, in contract CTR-02 (reference-list load) and in PDC-07, but the enforcement cannot deliver it where it matters. The PRD cannot settle this alone, because it decides who sees client identity.
+- example: "The reference list carries project key, status and as-of date for each client project active or closed in the last 5 years. It carries no project name and no client name. Delivery leadership keeps the key-to-name map outside the app. Rows without a key or with an unknown status are rejected and listed back by key."
+- recommendation: A — It makes "no one outside the cleared tier sees a client name" true by construction rather than by a check that cannot see unrecorded projects. Coverage is a count, so it loses nothing the success measure needs. C keeps names but adds a second view and takes away a load right the PM did not ask to change.
+- options:
+  - A: Drop the project name from the list. It carries project key, status and as-of date only. Rejected rows are listed back by key.. Pros: No client name can enter the list. The "no client name" claim holds by construction. The coverage figure still works, since it needs only a count.. Cons: The product owner cannot see which projects are uncovered by name. Delivery leadership keeps the key-to-name map outside the app..
+  - B: Keep the project name, checked only against names already in records. Record the residual leak as an exposure to the product owner and administrators.. Pros: No change to the candidate. The product owner sees readable project names.. Cons: A client name can still reach two groups PDC-12 excludes. PDC-12 needs an exception, and PDC-07's "no exposure" reason is false..
+  - C: Keep the project name, but show it to delivery leadership only. The report, the product owner and administrators see the key only. Only delivery leadership loads the list.. Pros: Leadership can see which named projects lack records. The product owner and administrators never see a name.. Cons: Two views of one list to build. App administrators lose the load right (REQ-17, CTR-02)..
+- raiser: product-manager
+- blocks: true
+- kind: data-flow
+- answer: A — Drop the project name from the list. It carries project key, status and as-of date only. Rejected rows are listed back by key.
+- round: 2
+- applies-to: 1
