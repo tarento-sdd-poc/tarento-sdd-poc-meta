@@ -18,10 +18,10 @@ supersedes: null
 - **Job:** pre-sales finds a past or present client project by industry or domain to use as a reference; any employee sees what the company has delivered and with which stacks.
 - **Shape:** catalogue-first (PDC-02): one searchable project record with two visibility tiers (PDC-03). Onboarding, induction and commercials are later initiatives on the same record.
 - **Data:** records in the app's server store; roles and project membership synced from the company directory only; usage logged as role, event type, filters, project opened and time — no user id and no search text (PDC-04, PDC-14).
-- **Decided in readiness:** record maintainers are delivery leadership (any record) and project members (their own project) — no one outside the cleared tier sees a client name (PDC-12); the coverage reference list carries no client name and no project name, only project key, status and as-of date (PDC-07, PDC-15); the PM accepts building on the untested main claim (PDC-13); the usage log keeps no search text, so no client name reaches the product owner or administrators through it (PDC-14); project keys are assumed to carry no client name, confirmed by the prd gate, with an app-issued alias as the fallback (ASM-06, PDC-16).
-- **Promoted:** after five readiness rounds the PM promoted this shape (PDC-17), accepting one risk at the cap: the app repo is not yet in the service catalogue (OPQ-03, PDC-18). A rival that reads roles live from the directory with no stored copy was named by the red team and not drafted (PDC-19).
+- **Decided in readiness:** record maintainers are delivery leadership (any record) and project members (their own project) — no one outside the cleared tier sees a client name (PDC-12); the coverage reference list carries no client name and no project name, only project key, status and as-of date (PDC-07, PDC-15); the PM accepts building on the untested main claim (PDC-13); the usage log keeps no search text, so no client name reaches the product owner or administrators through it (PDC-14); project keys are assumed to carry no client name, with an app-issued alias as the fallback (ASM-06, PDC-16).
+- **Promoted:** after five readiness rounds the PM promoted this shape (PDC-17), accepting one risk at the cap: the app repo is not yet in the service catalogue (OPQ-03, PDC-18). A rival that reads roles live from the directory with no stored copy was named by the red team; the PM skipped drafting it (PDC-19).
 - **Adjacent changes:** none — no live PRD exists. **Supersedes:** none.
-- **Open assumptions:** the main claim (ASM-01, tested at release, risk accepted by the PM); client contracts allow internal naming (ASM-02), the directory holds roles and membership (ASM-03), a backfill owner exists (ASM-04, kill), a reference list exists (ASM-05), project keys carry no client name (ASM-06) — all due by the prd gate.
+- **Accepted assumptions:** the PM overrode all five prd-gate assumptions and builds on them unconfirmed, each with its fallback: client contracts allow internal naming (ASM-02, PDC-20), the directory holds roles and membership (ASM-03, PDC-21), a backfill owner exists (ASM-04, kill, no owner named, PDC-22), a reference list exists (ASM-05, PDC-23), project keys carry no client name (ASM-06, PDC-24); the main claim (ASM-01) is tested at release.
 
 ## intent
 
@@ -202,11 +202,11 @@ Not applicable: repeat for CAP-01, CAP-02 (reading the same thing twice changes 
 | ASM | Assumption | Evidence | Dependent REQs | Default if false | Confirm by | Status |
 |---|---|---|---|---|---|---|
 | ASM-01 | **Kill assumption.** A central project record lets pre-sales find references and the organisation see its projects; pre-sales will use it weekly | assumed — nobody has counted how often pre-sales seeks references today | REQ-01, REQ-05, REQ-15 | Kill at day 90: coverage < 50% or < 4 of 13 weeks | PM, release | overridden — the PM accepts the risk (PDC-13) |
-| ASM-02 | Client contracts allow naming the client internally to the cleared tier and using the project as a reference | none | REQ-05, REQ-06 | Client name visible only to delivery leadership; J1 weakens to anonymised references | Legal / contracts, prd gate | open |
-| ASM-03 | The company directory holds the pre-sales, leadership, product owner and administrator roles, and project membership keyed by a project key | none | REQ-11, REQ-12, REQ-05 | A spike (`docs/spike/`) finds another synced source (resourcing or PMO system); hand entry stays excluded | IT / directory admin, prd gate | open |
-| ASM-04 | A named owner commits to backfilling 5 years of project records | none | REQ-07, REQ-14 | 80% coverage is unreachable; the kill line is likely hit — do not build | Delivery leadership, prd gate | open |
-| ASM-05 | A list of client projects active or closed in the last 5 years exists in PMO or finance records | none | REQ-14 | Delivery leadership compiles and signs one before launch; until then coverage shows "unknown" | Delivery leadership, prd gate | open |
-| ASM-06 | Project keys are opaque identifiers assigned by the directory and PMO records; they carry no client name or client abbreviation | none | REQ-15, REQ-17 | The usage log and the reference list store an app-issued alias instead of the key; delivery leadership keeps the key-to-alias map outside the app (PDC-16) | IT / directory admin and delivery leadership, prd gate | open |
+| ASM-02 | Client contracts allow naming the client internally to the cleared tier and using the project as a reference | none | REQ-05, REQ-06 | Client name visible only to delivery leadership; J1 weakens to anonymised references | Legal / contracts, prd gate | overridden — the PM builds on it unconfirmed; if false, the fallback in "Default if false" applies (PDC-20) |
+| ASM-03 | The company directory holds the pre-sales, leadership, product owner and administrator roles, and project membership keyed by a project key | none | REQ-11, REQ-12, REQ-05 | A spike (`docs/spike/`) finds another synced source (resourcing or PMO system); hand entry stays excluded | IT / directory admin, prd gate | overridden — the PM builds on it unconfirmed; if false, a spike looks for another synced source (PDC-21) |
+| ASM-04 | A named owner commits to backfilling 5 years of project records | none | REQ-07, REQ-14 | 80% coverage is unreachable; the kill line is likely hit — do not build | Delivery leadership, prd gate | overridden — the PM builds on it with no owner named; the default if false is that the kill line is likely hit (PDC-22) |
+| ASM-05 | A list of client projects active or closed in the last 5 years exists in PMO or finance records | none | REQ-14 | Delivery leadership compiles and signs one before launch; until then coverage shows "unknown" | Delivery leadership, prd gate | overridden — the PM builds on it unconfirmed; if false, delivery leadership compiles and signs a list before launch (PDC-23) |
+| ASM-06 | Project keys are opaque identifiers assigned by the directory and PMO records; they carry no client name or client abbreviation | none | REQ-15, REQ-17 | The usage log and the reference list store an app-issued alias instead of the key; delivery leadership keeps the key-to-alias map outside the app (PDC-16) | IT / directory admin and delivery leadership, prd gate | overridden — the PM builds on it unconfirmed; if a key carries a client name, an app-issued alias replaces it (PDC-24) |
 | ASM-07 | Pre-sales will open a named record in at least 10 of 13 weeks (the red-team assumption, the same claim as ASM-01) | none | REQ-05, REQ-15 | Kill at day 90: fewer than 4 of 13 weeks | PM, release | overridden — the PM promotes with this untested and confirms it at release (PDC-17) |
 
 ## decisions
@@ -231,7 +231,12 @@ Not applicable: repeat for CAP-01, CAP-02 (reading the same thing twice changes 
 | PDC-16 | Whether a project key can carry a client name | assume keys are opaque, fallback alias / app-issued alias always / accept keys may carry a client name | Assume project keys are opaque (ASM-06), confirmed at the prd gate; if false, the usage log and the reference list use an app-issued alias | The usage log and the reference list store keys read by people outside the cleared tier; a quick check of existing keys settles it, and the alias is the named fallback | readiness, "Can a project key carry a client name?" |
 | PDC-17 | Which candidate is promoted | candidate 1 / neither — revise | Promote this shape | The PM chose to promote; readiness found every material row passing | promote |
 | PDC-18 | How the readiness loop ends at its round cap | accept / extend / upstream / stop | Accept: the app repo is not yet in the service catalogue (OPQ-03); it is added before grounding | Only a non-material row (seams match the catalogue) was left and revising this PRD cannot fix it | readiness, "Round 5 is the cap: how does this loop end?" |
-| PDC-19 | Red-team verdict | rival: read roles and membership live from the directory, no stored copy / skip | A rival was named and not drafted; this shape stands | The PM accepted at the cap and promoted; the rival would remove the stored directory copy and its 24 h sync | promote |
+| PDC-19 | Red-team verdict | rival: read roles and membership live from the directory, no stored copy / skip | A rival was named and not drafted; this shape stands (skip recorded) | The PM chose to skip the rival (readiness Q9), having accepted at the cap and promoted; the rival would remove the stored directory copy and its 24 h sync, and that copy stays unchallenged | readiness, "Draft the rival, or promote without one?" |
+| PDC-20 | Whether client contracts allow naming the client internally (ASM-02) | close as confirmed / override and build on it / stay open for Legal | Override: build on it unconfirmed; if false, the client name is visible only to delivery leadership and J1 weakens to anonymised references | Same route as the main claim (PDC-13), and the fallback limits the damage | readiness, "Do client contracts allow naming the client internally?" |
+| PDC-21 | Whether the directory holds the roles and membership (ASM-03) | close as confirmed / override and build on it / stay open for IT | Override: build on it unconfirmed; if false, a spike (`docs/spike/`) looks for another synced source and hand entry stays excluded | No wait on IT; the spike is the named response, though a wrong guess changes the sync design | readiness, "Does the company directory hold the roles and project membership the app needs?" |
+| PDC-22 | Whether a backfill owner exists (ASM-04, the kill assumption) | close as confirmed / override with no owner / stay open for delivery leadership | Override: build on it with no owner named; the default if false stays as written — 80% coverage is unreachable and the kill line is likely hit | The PM accepted the risk against the recommendation to ask delivery leadership first; the PRD's own default is "do not build" if no owner appears | readiness, "Is there a named owner for the 5-year backfill?" |
+| PDC-23 | Whether a client project list exists (ASM-05) | close as confirmed / override and build on it / stay open for PMO or finance | Override: build on it unconfirmed; if false, delivery leadership compiles and signs a list before launch and coverage shows "unknown" until then | The fallback is cheap and delays a number, not the build | readiness, "Does a list of client projects from the last 5 years exist?" |
+| PDC-24 | Whether project keys carry no client name (ASM-06) | close as confirmed after a sample check / override and build on it / alias from the start | Override: build on it unconfirmed; if a key carries a client name, the usage log and the reference list store an app-issued alias (PDC-16) | The PM accepted the risk against the recommendation to check a sample first; the alias is the named response | readiness, "Do project keys carry no client name?" |
 
 **Challenge** (carried from the outline):
 
@@ -681,7 +686,8 @@ Not applicable: repeat for CAP-01, CAP-02 (reading the same thing twice changes 
         "who": "Legal / contracts",
         "stage": "prd-gate"
       },
-      "status": "open"
+      "status": "overridden",
+      "status_note": "The PM builds on it unconfirmed; if false, the fallback in \"Default if false\" applies."
     },
     {
       "id": "ASM-03",
@@ -691,7 +697,8 @@ Not applicable: repeat for CAP-01, CAP-02 (reading the same thing twice changes 
         "who": "IT / directory admin",
         "stage": "prd-gate"
       },
-      "status": "open"
+      "status": "overridden",
+      "status_note": "The PM builds on it unconfirmed; if false, a spike looks for another synced source."
     },
     {
       "id": "ASM-04",
@@ -701,7 +708,8 @@ Not applicable: repeat for CAP-01, CAP-02 (reading the same thing twice changes 
         "who": "delivery leadership",
         "stage": "prd-gate"
       },
-      "status": "open"
+      "status": "overridden",
+      "status_note": "The PM builds on it with no owner named; the default if false is that the kill line is likely hit."
     },
     {
       "id": "ASM-05",
@@ -711,7 +719,8 @@ Not applicable: repeat for CAP-01, CAP-02 (reading the same thing twice changes 
         "who": "delivery leadership",
         "stage": "prd-gate"
       },
-      "status": "open"
+      "status": "overridden",
+      "status_note": "The PM builds on it unconfirmed; if false, delivery leadership compiles and signs a list before launch."
     },
     {
       "id": "ASM-06",
@@ -721,7 +730,8 @@ Not applicable: repeat for CAP-01, CAP-02 (reading the same thing twice changes 
         "who": "IT / directory admin",
         "stage": "prd-gate"
       },
-      "status": "open"
+      "status": "overridden",
+      "status_note": "The PM builds on it unconfirmed; if a key carries a client name, an app-issued alias replaces it."
     },
     {
       "id": "ASM-07",
@@ -842,7 +852,38 @@ Not applicable: repeat for CAP-01, CAP-02 (reading the same thing twice changes 
     {
       "id": "PDC-19",
       "kind": "red-team-skip",
-      "source_stage": "promote"
+      "source_stage": "readiness",
+      "q": "Q9"
+    },
+    {
+      "id": "PDC-20",
+      "kind": "promote",
+      "source_stage": "readiness",
+      "q": "Q10"
+    },
+    {
+      "id": "PDC-21",
+      "kind": "promote",
+      "source_stage": "readiness",
+      "q": "Q11"
+    },
+    {
+      "id": "PDC-22",
+      "kind": "promote",
+      "source_stage": "readiness",
+      "q": "Q12"
+    },
+    {
+      "id": "PDC-23",
+      "kind": "promote",
+      "source_stage": "readiness",
+      "q": "Q13"
+    },
+    {
+      "id": "PDC-24",
+      "kind": "promote",
+      "source_stage": "readiness",
+      "q": "Q14"
     }
   ],
   "challenge": {

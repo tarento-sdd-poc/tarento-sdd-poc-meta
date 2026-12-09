@@ -348,7 +348,7 @@ The PM answered the promote question (Q8): A, promote candidate 1.
     }
   ],
   "red_team": {
-    "verdict": "RIVAL",
+    "verdict": "SKIP",
     "rival_shape": "Same two-tier catalogue, but roles and project membership are read live from the directory at sign-in and never stored, so there is no synced copy and no sync job; fail closed when the directory is unreachable.",
     "same_job": true,
     "assumption": "Pre-sales will open a named record in at least 10 of 13 weeks. Evidence: None.",
@@ -374,7 +374,10 @@ The PM answered the promote question (Q8): A, promote candidate 1.
     "why": "A \u2014 Promote candidate 1",
     "answers": []
   },
-  "red_team_skip": null,
+  "red_team_skip": {
+    "q": "Q9",
+    "why": "A \u2014 Skip the rival. Record the skip with the PM's reason. The promoted candidate 1 stands and unred-teamed-prd clears."
+  },
   "handoff": {
     "stage": "run-readiness",
     "outcome": "pass",
