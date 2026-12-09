@@ -101,3 +101,37 @@
 - answer: A — Record an assumption (ASM-06): project keys are opaque identifiers with no client name. IT / directory admin and delivery leadership confirm it at the prd gate. If it is false, the default is the app-issued alias in B.
 - round: 4
 - applies-to: 1
+
+## Q7 of 8 — Round 5 is the cap: how does this loop end?
+
+- question: Round 5 reached the cap with candidate 1 at handover yes and only R13 (seams match the catalogue) failing. Do you accept that risk and move on, extend, send it upstream, or stop?
+- scenario: The loop runs at most 5 rounds. The facts now say "draft a rival", which would send it round again, so I may not loop silently. The only failing row, R13, will not clear by revising the PRD: the app repo is not in the catalogue, and that is open question OPQ-03 (which repo hosts the portfolio app), owned by the tech lead.
+- example: "Readiness round 5 ended at the cap. Candidate 1 is handover yes, with R13 accepted as a risk: the portfolio app repo is not in the service catalogue (OPQ-03, tech lead), to be added before grounding. The PM accepted the risk and moves to the promote decision."
+- recommendation: A — Only a non-material row is left, and the rule for that case is accept. The row cannot be fixed inside the PRD.
+- options:
+  - A: **Accept** — go on to promotion. R13 is recorded as an accepted risk: the app repo is not yet in the service catalogue.. Pros: Only a non-material row is left. The count fell 7 → 4 → 4 → 2 → 1, and a 6th round cannot fix R13.. Cons: The prd gate signer sees the R13 risk. The rival (n=2) is not drafted, and you must answer the promote question next..
+  - B: **Extend** — one extra round, with a stated reason, to draft the rival and compare.. Pros: You get a second shape to compare, and the live-lookup rival removes a real data flow.. Cons: It spends a round on a row that stays failing. It can be used once only..
+  - C: **Upstream** — reshape the outline with `/write-outline`.. Pros: It is the right path if you doubt the job itself (assumption ASM-01, the main claim, has no evidence).. Cons: It throws away five rounds of answers, and none of the failures came from the outline..
+  - D: **Stop** — end with a reason.. Pros: It frees the team if the job is not worth building.. Cons: You have a handover-yes PRD, so stopping wastes it..
+- raiser: product-manager
+- blocks: true
+- kind: prd-escalation
+- answer: A — Accept — go on to promotion. R13 is recorded as an accepted risk: the app repo is not yet in the service catalogue.
+- round: 5
+- applies-to: 1
+
+## Q8 of 8 — Which candidate do you promote?
+
+- question: Candidate 1 is the only candidate and is handover yes. Do you promote it, or send it back for revision?
+- scenario: Round 5 ended with your accept (Q7). Promotion is your decision (`promote`), and `/write-prd` only carries it out. The red team found a rival shape (n=2: read the tier live from the directory, with no stored copy of roles or membership). Accepting at the cap means the rival is not drafted, so there is nothing to compare against.
+- example: "Candidate 1 is promoted. Readiness ended at round 5 with handover yes. The accepted risk is R13: the portfolio app repo is not in the service catalogue (open question OPQ-03, tech lead). The PM weighed the rival of a live directory lookup and chose the stored directory copy for now."
+- recommendation: A — The candidate passes every material row and you already accepted the one open risk. B only restarts a loop that has reached its cap.
+- options:
+  - A: **Promote candidate 1**. Pros: All 17 requirements, 4 data flows and 5 untrusted inputs hold against the prose, and the lint is clean. Six readiness answers are folded in.. Cons: The red-team rival is never tried. Assumption ASM-01 (the main claim) is untested, with the risk accepted in decision PDC-13. R13 stays open as an accepted risk..
+  - B: **Neither — revise**. Pros: You could fold the live-directory idea into candidate 1.. Cons: Round 5 is the cap, and you already accepted at the cap. Another revise is another round, and you cannot extend again after an extension..
+- raiser: product-manager
+- blocks: true
+- kind: promote
+- answer: A — Promote candidate 1
+- round: 5
+- applies-to: 1

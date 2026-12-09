@@ -29,68 +29,74 @@ Catalogue seams only. `config/service-catalog-tarento-sdd-poc.yaml` lists only t
 | Q3 | When is the main claim tested? | B — accept untested; confirm at release | candidate 1 — folded (PDC-13) |
 | Q4 | Should the usage log keep what people type into search? | A — no search text in the log | candidate 1 — folded (PDC-14, REQ-15) |
 | Q5 | What may the reference list carry to name a project? | A — key, status, as-of date only | candidate 1 — folded (PDC-15, REQ-17) |
-| Q6 | Can a project key carry a client name? | A — assume keys are opaque (ASM-06), confirmed at the prd gate; fallback is an app-issued alias | candidate 1 — not yet folded (assumptions, nfr Privacy, exposures) |
+| Q6 | Can a project key carry a client name? | A — assume keys are opaque (ASM-06), confirmed at the prd gate; fallback is an app-issued alias | candidate 1 — folded (ASM-06, PDC-16) |
+| Q7 | Round 5 is the cap: how does this loop end? | A — accept; R13 recorded as an accepted risk | escalation (no PRD change) |
+| Q8 | Which candidate do you promote? | A — promote candidate 1 | promote decision (`/write-prd` promote) |
 
 ## eval
 
-Round 4. Round 3's V4, V5 and H1 are resolved: Q5 is folded as PDC-15 and REQ-17, and the shapes table cites PDC-02. One new gap remains.
+Round 5 (the cap). Round 4's R8 is resolved: ASM-06 and PDC-16 carry the Q6 answer. R13 still fails and is accepted (Q7).
 
 ### Candidate 1
 
-| Row | Verdict | Evidence |
+| Row | Verdict | Quote |
 |---|---|---|
-| R1 | PASS | why-now: "knowledge of closed projects decays as their teams leave" |
+| R1 | PASS | why-now: "knowledge of closed projects decays as their teams leave"; names a need, not a decision |
 | R2 | PASS | CAP-05 → REQ-14, REQ-15, REQ-17; every REQ cites a CAP |
 | R3 | PASS | REQ-16: "at 10 s it becomes a failure message with a retry" |
-| R4 | PASS | REQ-17 covers invalid rows, unauthorized loader and reload; REQ-04, REQ-10, REQ-16 carry a 10 s bound |
-| R5 | PASS | REQ-17: "anyone else tries to … direct attempts are refused" |
+| R4 | PASS | REQ-11 waiting bound "within 24 h"; REQ-04, REQ-10, REQ-16 "at 10 s" |
+| R5 | PASS | REQ-17 "anyone else tries to … direct attempts are refused"; actors table lists interns and contractors |
 | R6 | PASS | CTR-01 provider "Company directory (IT)"; CTR-02 provider "PMO or finance project records (external system)" |
-| R7 | PASS | nfr: all eight areas specified; "Migration / compatibility: N/A — there is no prior system" |
-| R7a | PASS | nfr Untrusted input: "a list that carries a name column is rejected" |
-| R7b | PASS | nfr Data flows table declares four flows |
-| R8 | FAIL | PDC-12 "no one outside the cleared tier sees a client name" while REQ-15 and REQ-17 store project keys the product owner and administrators read; no ASM says a key carries no client name |
+| R7 | PASS | nfr: "Migration / compatibility: N/A — there is no prior system or data format to migrate"; seven areas specified |
+| R7a | PASS | nfr Untrusted input: "reference-list rows are validated for project key and status" |
+| R7b | PASS | nfr Data flows table declares four flows with who, kept and basis |
+| R8 | PASS | ASM-06 "Project keys are opaque identifiers"; confirm by "IT / directory admin and delivery leadership, prd gate"; ASM-01 status "overridden — the PM accepts the risk (PDC-13)" |
 | R9 | PASS | OPQ-02 owner PM, blocking no, required-by spec, default 400 days |
-| R10 | PASS | non-goals: "Adjacent live PRDs: none" |
-| R11 | PASS | REQ-01 "Matching complete records are listed with industry, domain, stack…" |
+| R10 | PASS | non-goals: "Adjacent live PRDs: none — docs/prd/ holds no live PRD" |
+| R11 | PASS | REQ-01 "Matching complete records are listed with industry, domain, stack" |
 | R12 | PASS | REQ-02 inference through search; REQ-06 shared direct link |
-| R13 | FAIL (not material) | seams: "App repo not yet in the service catalog (OPQ-03)" |
-| R14 | PASS | every CAP lists JRN ids; JRN-01 to JRN-05 are defined |
-| R15 | PASS | "Weeks in which a pre-sales user opens at least one full (named) record" |
+| R13 | FAIL (not material) | seams: "App repo not yet in the service catalog (OPQ-03)"; the catalogue lists only the meta repo |
+| R14 | PASS | CAP-01 JRN-01, JRN-02 … all five JRN ids are defined |
+| R15 | PASS | "Weeks in which a pre-sales user opens at least one full (named) record"; threshold ≥ 10 of 13 weeks, window 90 days |
+| V1 | PASS | REQ text states conditions and observable results only |
+| V2 | N/A | "Adjacent live PRDs: none"; docs/prd holds only this initiative |
+| V3 | PASS | REQ-14 "or 'coverage unknown' when no list is loaded" is bounded by its own condition; no unbounded vague word |
+| V4 | PASS | CTR-02 "no project name and no client name" agrees with REQ-17, PDC-15 and nfr Data flows |
+| V5 | PASS | every cited id (CAP, REQ, JRN, CTR, OPQ-02, OPQ-03, ASM, PDC) is defined in this candidate |
+| V6 | N/A | no rival PRD was drafted; the red-team rival is named only |
+| H1 | PASS | success.counted_by actor = REQ-15 counts pre-sales opens; every exposure, data flow and input holds (see checks) |
 
-| Row | Verdict | Evidence |
-|---|---|---|
-| V1 | PASS | REQ text states conditions and observable results |
-| V2 | N/A | "Adjacent live PRDs: none" |
-| V3 | PASS | REQ-14 "or 'coverage unknown' when no list is loaded" is bounded by its condition |
-| V4 | PASS | CTR-02 "no project name and no client name" agrees with REQ-17 and PDC-15 |
-| V5 | PASS | shapes table "chosen (PDC-02)"; cited ids all defined |
-| V6 | N/A | no red-team rival exists |
+- **Material FAILs:** 0. **Critical:** 0. Not material: R13 (accepted, Q7). Lint: clean.
+- **Handover:** yes.
 
-| Row | Verdict | Evidence |
-|---|---|---|
-| H1 | PASS | data_flows[3] "no project name, no client name" matches REQ-17; key opacity is carried by R8 / Q6 |
+### Comparison
 
-- **Item checks:** no adjacent lines declared. Both exposures hold against PDC-12 and REQ-01. All four data flows and all five untrusted inputs hold.
-- **Resolved by Q6 (A), still to fold:** add ASM-06 (project keys are opaque; confirm by IT / directory admin and delivery leadership at the prd gate; if false, the usage log and the reference list use an app-issued alias). Mention it in nfr Privacy, and add a decision (`source_stage: readiness`, `q: Q6`) and `assumptions` entry in the manifest.
-- **Also for the revise (should-fix, no PM decision):** REQ-11's stale-sync case withholds the cleared tier, but the notice to a would-be-cleared viewer is only stated for REQ-12 (directory unavailable); say it covers a stale sync too. REQ-14 does not say records are matched to list rows by project key.
-- **Material FAILs:** 1 (R8). **Critical:** 0. Not material: R13. Lint: clean.
-- **Handover: no.**
+One candidate; no comparison.
 
 ### Recommendation
 
-Revise candidate 1, with these reasons:
+`promote` candidate 1, because:
 
-1. Candidate 1 has 1 material FAIL (R8) and 0 Critical, so handover is no.
-2. Q6 is answered (A: ASM-06, project keys carry no client name) and applies to candidate 1, but is not yet an assumption in it.
+1. candidate 1 is handover yes: R1–R15 (except R13, not material), V1–V6 and H1 all pass and the lint is clean.
+2. the only failing row, R13, cannot be fixed inside candidate 1; the PM accepted it at the cap (Q7).
 
-A red team is not run: handover is no, and the PM's answer folds into candidate 1 first.
+The PM answered the promote question (Q8): A, promote candidate 1.
+
+## red-team
+
+1. **Why:** without this job pre-sales keeps asking around; harm is low and compounding. Assumed, not observed (ASM-01 has no count).
+2. **Simplicity:** a tagged SharePoint or Confluence list; insufficient because it cannot restrict client identity per role.
+3. **Tradeoff:** a new app repo, a synced directory copy, a usage log, a loaded reference list and a tiered exposure to maintain.
+4. **Assumption:** Assumption: pre-sales will open a named record in at least 10 of 13 weeks. Evidence: None.
+5. **Failure:** Hard to un-build; the directory sync, the 400-day usage log and the records later initiatives build on persist.
+6. **Alternative path (n=2):** Same two-tier catalogue, but roles and project membership are read live from the directory at sign-in and never stored, so there is no synced copy and no sync job; fail closed when the directory is unreachable. Removes cost: the data flow employee identity, roles and membership → server-store, with its 24 h sync and sync-age alert. Not drafted: the PM accepted at the cap (Q7) and promoted candidate 1 (Q8).
 
 ## manifest
 
 ```json
 {
   "id": "project-portfolio",
-  "round": 4,
+  "round": 5,
   "history": [
     {
       "round": 1,
@@ -124,9 +130,27 @@ A red team is not run: handover is no, and the PM's answer folds into candidate 
         "V5",
         "H1"
       ]
+    },
+    {
+      "round": 4,
+      "action": "revise",
+      "failed": [
+        "R8",
+        "R13"
+      ]
     }
   ],
-  "escalation": null,
+  "escalation": {
+    "q": "Q7",
+    "choice": "accept",
+    "why": "A \u2014 Accept \u2014 go on to promotion. R13 is recorded as an accepted risk: the app repo is not yet in the service catalogue.",
+    "accepted": [
+      {
+        "row": "R13",
+        "risk": "The portfolio app repo is not in the service catalogue (OPQ-03, tech lead), so no CAP maps to a catalogue service until the repo is added before grounding."
+      }
+    ]
+  },
   "read": [
     "docs/prd/project-portfolio/1.md",
     "docs/readiness/project-portfolio/questions.md",
@@ -136,15 +160,15 @@ A red team is not run: handover is no, and the PM's answer folds into candidate 
   "candidates": [
     {
       "n": 1,
-      "handover": "no",
+      "handover": "yes",
       "rows": {
         "R1": {
           "verdict": "PASS",
-          "quote": "why-now: \"knowledge of closed projects decays as their teams leave\"; no decision named as the reason"
+          "quote": "why-now: \"knowledge of closed projects decays as their teams leave\"; names a need, not a decision"
         },
         "R2": {
           "verdict": "PASS",
-          "quote": "CAP-05 → REQ-14, REQ-15, REQ-17; every REQ cites a CAP"
+          "quote": "CAP-05 \u2192 REQ-14, REQ-15, REQ-17; every REQ cites a CAP"
         },
         "R3": {
           "verdict": "PASS",
@@ -152,11 +176,11 @@ A red team is not run: handover is no, and the PM's answer folds into candidate 
         },
         "R4": {
           "verdict": "PASS",
-          "quote": "REQ-17 covers invalid rows, unauthorized loader and reload; REQ-04, REQ-10, REQ-16 carry a 10 s waiting bound"
+          "quote": "REQ-11 waiting bound \"within 24 h\"; REQ-04, REQ-10, REQ-16 \"at 10 s\""
         },
         "R5": {
           "verdict": "PASS",
-          "quote": "REQ-17 \"Delivery leadership or an app administrator loads or replaces the reference list; anyone else tries to … direct attempts are refused\""
+          "quote": "REQ-17 \"anyone else tries to \u2026 direct attempts are refused\"; actors table lists interns and contractors"
         },
         "R6": {
           "verdict": "PASS",
@@ -164,20 +188,20 @@ A red team is not run: handover is no, and the PM's answer folds into candidate 
         },
         "R7": {
           "verdict": "PASS",
-          "quote": "nfr: all eight areas specified; \"Migration / compatibility: N/A — there is no prior system\"",
+          "quote": "nfr: \"Migration / compatibility: N/A \u2014 there is no prior system or data format to migrate\"; seven areas specified",
           "material": true
         },
         "R7a": {
           "verdict": "PASS",
-          "quote": "nfr Untrusted input: \"reference-list rows are validated for project key and status, and a list that carries a name column is rejected\""
+          "quote": "nfr Untrusted input: \"reference-list rows are validated for project key and status\""
         },
         "R7b": {
           "verdict": "PASS",
-          "quote": "nfr Data flows table declares four flows with who, kept, basis"
+          "quote": "nfr Data flows table declares four flows with who, kept and basis"
         },
         "R8": {
-          "verdict": "FAIL",
-          "quote": "PDC-12 \"no one outside the cleared tier sees a client name\" and REQ-15 / REQ-17 store project keys read by the product owner and administrators; no ASM states that a project key carries no client name"
+          "verdict": "PASS",
+          "quote": "ASM-06 \"Project keys are opaque identifiers\"; confirm by \"IT / directory admin and delivery leadership, prd gate\"; ASM-01 status \"overridden \u2014 the PM accepts the risk (PDC-13)\""
         },
         "R9": {
           "verdict": "PASS",
@@ -185,7 +209,7 @@ A red team is not run: handover is no, and the PM's answer folds into candidate 
         },
         "R10": {
           "verdict": "PASS",
-          "quote": "non-goals: \"Adjacent live PRDs: none\""
+          "quote": "non-goals: \"Adjacent live PRDs: none \u2014 docs/prd/ holds no live PRD\""
         },
         "R11": {
           "verdict": "PASS",
@@ -197,20 +221,20 @@ A red team is not run: handover is no, and the PM's answer folds into candidate 
         },
         "R13": {
           "verdict": "FAIL",
-          "quote": "seams: \"App repo not yet in the service catalog (OPQ-03)\""
+          "quote": "seams: \"App repo not yet in the service catalog (OPQ-03)\"; the catalogue lists only the meta repo"
         },
         "R14": {
           "verdict": "PASS",
-          "quote": "CAP-01 JRN-01, JRN-02 … all five JRN ids defined"
+          "quote": "CAP-01 JRN-01, JRN-02 \u2026 all five JRN ids are defined"
         },
         "R15": {
           "verdict": "PASS",
-          "quote": "\"Weeks in which a pre-sales user opens at least one full (named) record\""
+          "quote": "\"Weeks in which a pre-sales user opens at least one full (named) record\"; threshold \u2265 10 of 13 weeks, window 90 days"
         },
         "V1": {
           "verdict": "PASS",
           "severity": "none",
-          "quote": "REQ text states conditions and observable results"
+          "quote": "REQ text states conditions and observable results only"
         },
         "V2": {
           "verdict": "N/A",
@@ -220,27 +244,27 @@ A red team is not run: handover is no, and the PM's answer folds into candidate 
         "V3": {
           "verdict": "PASS",
           "severity": "none",
-          "quote": "REQ-14 \"or 'coverage unknown' when no list is loaded\" is bounded by its condition; no unbounded vague word"
+          "quote": "REQ-14 \"or 'coverage unknown' when no list is loaded\" is bounded by its own condition; no unbounded vague word"
         },
         "V4": {
           "verdict": "PASS",
           "severity": "none",
-          "quote": "PDC-15 and CTR-02 \"Project key, status, as-of date; no project name and no client name\" agree with REQ-17 \"a row carries a project name or client name column\" is rejected"
+          "quote": "CTR-02 \"no project name and no client name\" agrees with REQ-17, PDC-15 and nfr Data flows"
         },
         "V5": {
           "verdict": "PASS",
           "severity": "none",
-          "quote": "shapes table: \"chosen (PDC-02)\"; every cited id is defined in this candidate"
+          "quote": "every cited id (CAP, REQ, JRN, CTR, OPQ-02, OPQ-03, ASM, PDC) is defined in this candidate"
         },
         "V6": {
           "verdict": "N/A",
           "severity": "none",
-          "quote": "no red-team rival exists"
+          "quote": "no rival PRD was drafted; the red-team rival is named only"
         },
         "H1": {
           "verdict": "PASS",
           "severity": "none",
-          "quote": "data_flows[3] \"no project name, no client name\" counted_by actor = REQ-17 rejects name columns; key opacity is raised as R8 (Q6)"
+          "quote": "success.counted_by actor = REQ-15 counts pre-sales opens; every exposure, data flow and input holds (see checks)"
         }
       },
       "adjacent_checks": [],
@@ -249,7 +273,7 @@ A red team is not run: handover is no, and the PM's answer folds into candidate 
           "what": "client name and full project summary",
           "holds": true,
           "prose_id": "PDC-12",
-          "quote": "PDC-12 \"no one outside the cleared tier sees a client name\"; REQ-17 rejects name columns (key opacity: R8, Q6)"
+          "quote": "PDC-12 \"no one outside the cleared tier sees a client name\"; REQ-17 rejects name columns; ASM-06 covers keys"
         },
         {
           "what": "industry, domain, tech stack, period, status and anonymised summary",
@@ -323,26 +347,37 @@ A red team is not run: handover is no, and the PM's answer folds into candidate 
       "pending_decisions": []
     }
   ],
-  "red_team": null,
+  "red_team": {
+    "verdict": "RIVAL",
+    "rival_shape": "Same two-tier catalogue, but roles and project membership are read live from the directory at sign-in and never stored, so there is no synced copy and no sync job; fail closed when the directory is unreachable.",
+    "same_job": true,
+    "assumption": "Pre-sales will open a named record in at least 10 of 13 weeks. Evidence: None.",
+    "removes_cost": "the data flow employee identity, roles and membership \u2192 server-store, with its 24 h sync and sync-age alert"
+  },
   "recommend": {
-    "action": "revise",
+    "action": "promote",
     "n": 1,
     "reasons": [
       {
         "id": "1",
-        "text": "candidate 1 has 1 material FAIL (R8) and 0 Critical, so handover is no"
+        "text": "candidate 1 is handover yes: R1\u2013R15 (except R13, not material), V1\u2013V6 and H1 all pass and the lint is clean"
       },
       {
         "id": "2",
-        "text": "Q6 is answered (A: ASM-06, project keys carry no client name, confirmed at the prd gate) and applies to candidate 1, but is not yet a decision or assumption in it (ASM list, nfr Privacy, exposures)"
+        "text": "the only failing row, R13, cannot be fixed inside candidate 1; the PM accepted it at the cap (Q7)"
       }
     ]
   },
-  "promote_decision": null,
+  "promote_decision": {
+    "q": "Q8",
+    "chosen_n": 1,
+    "why": "A \u2014 Promote candidate 1",
+    "answers": []
+  },
   "red_team_skip": null,
   "handoff": {
     "stage": "run-readiness",
-    "outcome": "findings",
+    "outcome": "pass",
     "next": "write-prd"
   }
 }
