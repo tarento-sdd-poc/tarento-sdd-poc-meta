@@ -1,0 +1,52 @@
+# Questions — project-portfolio
+
+## Q1 of 3 — Who maintains records, and do maintainers see client names?
+
+- question: Who holds the record maintainer role (open question OPQ-01), and may a maintainer who is not otherwise cleared see client names and full summaries?
+- scenario: Requirement REQ-07 lets maintainers create and edit records, including the client name. Requirement REQ-06 says an uncleared viewer never receives the client name. Open question OPQ-01 (blocking) leaves open who maintainers are. If maintainers can be people outside pre-sales, delivery leadership and project members, they would see client names that the two-tier decision PDC-03 hides from everyone else. The PRD cannot settle this alone, because it decides who sees client identity.
+- example: "Record maintainers are delivery leadership (any record) and project members (their own project's record). No one outside pre-sales, delivery leadership and a project's members sees a client name or full summary. That includes maintainers, the product owner and app administrators, and the exposure list says so."
+- recommendation: A — It keeps one rule: only the cleared tier sees client identity. It uses the default OPQ-01 already carries. B can be added later by a revision once the backfill proves too slow.
+- options:
+  - A: Maintainers are drawn only from the cleared tier: delivery leadership edits any record, and project members edit their own project's record. No one outside the cleared tier sees a client name.. Pros: The exposure list stays as PDC-03 states it. REQ-06 and REQ-07 agree.. Cons: A project member can only fill in their own project. Backfilling past projects falls on delivery leadership..
+  - B: A dedicated maintainer role (for example PMO staff) can edit and see every record, client name included, even if not otherwise cleared.. Pros: Backfill of 5 years is spread across a team. Data entry does not depend on leadership time.. Cons: A new group sees every client name. This is a new exposure that needs its own decision. REQ-06 must carve out maintainers..
+  - C: Anyone cleared for a project may edit it. A dedicated maintainer role exists too, but it sees only the anonymised fields and cannot edit client names.. Pros: Limits what a maintainer sees.. Cons: Client name and full summary are entered by cleared people only. Maintainer-only drafts (REQ-07) become hard to use..
+- raiser: product-manager
+- blocks: true
+- kind: exposure
+- answer: A — Maintainers are drawn only from the cleared tier: delivery leadership edits any record, and project members edit their own project's record. No one outside the cleared tier sees a client name.
+- round: 1
+- applies-to: 1
+
+## Q2 of 3 — Keep a reference list of client projects to count coverage?
+
+- question: Should the app keep a list of the company's client projects from the last 5 years, loaded by delivery leadership, so coverage has a real denominator?
+- scenario: Success measure (a) is "share of client projects with a complete record". The app cannot know how many client projects exist unless someone gives it the list. The red team added decision PDC-07, which keeps that list with client names in the app's store (contract CTR-03), visible to maintainers, the product owner and app administrators. The PM has not decided it. It is a new data flow, so the PRD cannot decide it alone. Under the Q1 answer, the product owner and administrators would see client names on this list, even though they are not in the cleared tier.
+- example: "Delivery leadership loads a reference list of client projects active or closed in the last 5 years: project key, project name, status and as-of date, with no client name. Coverage is complete records divided by list rows. Without a list the report says 'coverage unknown'."
+- recommendation: B — It gives coverage the honest denominator that C lacks, and it adds no client-name exposure beyond the cleared tier chosen in Q1. A would widen that exposure for a figure that does not need the name.
+- options:
+  - A: Keep a loaded list with project key, name, client name, status and as-of date. Visible to maintainers, the product owner and app administrators.. Pros: Coverage has an honest denominator. A shrinking list cannot fake the 80% target.. Cons: Client names sit in a second place. The product owner and administrators see them, which widens the Q1 exposure..
+  - B: Keep the list with the client name left out: project key, project name, status, as-of date.. Pros: Coverage stays honest. No new client-name exposure.. Cons: Delivery leadership must keep a key-to-name map elsewhere. Matching records to the list is harder to check..
+  - C: Do not keep a list. Count coverage against the app's own drafts only.. Pros: No new data flow. Simplest build.. Cons: Coverage can be met by creating fewer drafts. It no longer measures backfill against reality..
+- raiser: product-manager
+- blocks: true
+- kind: data-flow
+- answer: B — Keep the list with the client name left out: project key, project name, status, as-of date.
+- round: 1
+- applies-to: 1
+
+## Q3 of 3 — When is the main claim (pre-sales will use it weekly) tested?
+
+- question: Does the main claim, that pre-sales will use a project catalogue weekly, need evidence before the prd gate, or is the day-90 measure after release enough?
+- scenario: Assumption ASM-01 is the kill assumption. Its evidence is "assumed — nobody has counted how often pre-sales seeks references today", and it is confirmed "PM, release", which means after the build. The readiness rule accepts a kill assumption with no evidence only if the prd gate confirms it or a spike is named. Success measure (b) can only be read after launch. Whether to build on an untested claim is the PM's call, so the PRD cannot decide it alone.
+- example: "ASM-01 is confirmed by a spike before the prd gate: pre-sales report how many reference searches they ran in the last quarter. The threshold is at least one per week on average across the team. Below that, the shape is reconsidered before the build."
+- recommendation: A — The build cost is high (two data stores, a directory sync and a tiered access model), and a count of past reference requests is cheap. C leaves the same gap in evidence, and B only learns the answer after launch.
+- options:
+  - A: Run a short spike before the prd gate: ask pre-sales how many reference requests they made in the last quarter, and how they found them. Confirm ASM-01 at the prd gate against a stated threshold.. Pros: Real evidence before spending build effort. Meets the readiness rule.. Cons: Takes pre-sales time and delays the gate by a few days. A small sample may mislead..
+  - B: Accept the claim as untested and confirm it at release through the day-90 measure. Record the risk in the PRD.. Pros: No delay. The kill line is already defined.. Cons: The whole catalogue may be built for a need that does not exist. Fails the readiness rule unless the PM accepts the risk..
+  - C: Make the PM confirm the claim at the prd gate from their own knowledge of pre-sales, with a written reason and no spike.. Pros: Fast. Matches the rule's "confirmed by the prd gate".. Cons: The reason is still an opinion, not a count. The evidence stays "assumed"..
+- raiser: product-manager
+- blocks: true
+- kind: success
+- answer: B — Accept the claim as untested and confirm it at release through the day-90 measure. Record the risk in the PRD.
+- round: 1
+- applies-to: 1
