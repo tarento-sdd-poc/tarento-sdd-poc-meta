@@ -50,3 +50,20 @@
 - answer: B — Accept the claim as untested and confirm it at release through the day-90 measure. Record the risk in the PRD.
 - round: 1
 - applies-to: 1
+
+## Q4 of 4 — Should the usage log keep what people type into search?
+
+- question: Should the usage log keep search text, given that pre-sales may type a client name and the product owner and app administrators can read the log?
+- scenario: Requirement REQ-01 (search by text) lets any signed-in employee search by text. Pre-sales will often type a client name to check whether the company has worked for them. Requirement REQ-15 (usage event) and decision PDC-05 (who sees the usage log) keep that search text in the usage log, which the product owner and app administrators can read. Those two groups are outside the cleared tier. Decision PDC-12 (who maintains records) says no one outside the cleared tier sees a client name. So a client name typed into search would reach exactly the people PDC-12 excludes. Success measure (b) does not use search text.
+- example: The usage log keeps, for each search or record open: the viewer's role, the event type, the filters applied, the project opened (for an open), and the time. It keeps no search text and no user identifier. The adoption report reads only role, event type and time.
+- recommendation: A — The log needs no search text for either success measure, and A is the only option that keeps PDC-12 true as written. C leaks on any variant spelling of a client name.
+- options:
+  - A: Stop keeping search text. The log keeps role, event type, the filters used, the project opened and the time. Still no user id.. Pros: No client name reaches the product owner or administrators through the log. PDC-12 holds as written.. Cons: The product owner cannot see what pre-sales typed. This changes PDC-05..
+  - B: Keep search text as it is and accept that the product owner and administrators may see a client name someone typed. Record it as an exposure and amend PDC-12.. Pros: Keeps every search term for demand insight. PDC-05 stands.. Cons: The "no one outside the cleared tier" rule gets an exception. Two more groups can see client names..
+  - C: Keep search text, but replace any text that matches a client name or full-summary term with "[hidden]" before it is stored.. Pros: Most search text is kept. A matched client name does not reach the log.. Cons: Misspelled or partial names get through. The app must compare every search against hidden fields..
+- raiser: product-manager
+- blocks: true
+- kind: exposure
+- answer: A — Stop keeping search text. The log keeps role, event type, the filters used, the project opened and the time. Still no user id.
+- round: 1
+- applies-to: 1
