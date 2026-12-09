@@ -19,14 +19,14 @@ services:
   project-portfolio-api:
     stack: python-backend
     description: Project portfolio backend
-    status: planned
+    status: live
     teams: [tarento-sdd-poc-intent, tarento-sdd-poc-design, tarento-sdd-poc-release, tarento-sdd-poc-housekeeping]
     links:
       repo: https://github.com/tarento-sdd-poc/project-portfolio-api
   project-portfolio-web:
     stack: nextjs-frontend
     description: Project portfolio frontend
-    status: planned
+    status: live
     teams: [tarento-sdd-poc-intent, tarento-sdd-poc-design, tarento-sdd-poc-release, tarento-sdd-poc-housekeeping]
     links:
       repo: https://github.com/tarento-sdd-poc/project-portfolio-web
