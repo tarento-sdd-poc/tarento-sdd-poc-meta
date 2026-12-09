@@ -8,8 +8,8 @@ org: tarento-sdd-poc
 stack_profiles:
   meta-pm: Programme management meta repo
   # Add a stack for each technology profile you use; each needs a harness profile.
-  # python-backend: Python / FastAPI microservice
-  # nextjs-frontend: Next.js frontend or BFF
+  python-backend: Python / FastAPI microservice
+  nextjs-frontend: Next.js frontend or BFF
   # terraform-iac: Terraform infrastructure-as-code
 
 # One team per decider of the pinned delivery contract (delivery_roles in the
@@ -40,6 +40,18 @@ repos:
     teams: [tarento-sdd-poc-intent, tarento-sdd-poc-design, tarento-sdd-poc-release, tarento-sdd-poc-housekeeping]
     visibility: public
     description: "Meta repo of tarento-sdd-poc"
+  project-portfolio-api:
+    stack: python-backend
+    role: service
+    teams: [tarento-sdd-poc-intent, tarento-sdd-poc-design, tarento-sdd-poc-release, tarento-sdd-poc-housekeeping]
+    visibility: public
+    description: "Project portfolio backend (Python / FastAPI)"
+  project-portfolio-web:
+    stack: nextjs-frontend
+    role: service
+    teams: [tarento-sdd-poc-intent,tarento-sdd-poc-design, tarento-sdd-poc-release, tarento-sdd-poc-housekeeping]
+    visibility: public
+    description: "Project portfolio frontend (Next.js)"
 
 # Enforcement profile (from the contract's enforcement_profiles): github —
 # GitHub enforces the contract's rulesets; mandate — Mandate decides gates.
