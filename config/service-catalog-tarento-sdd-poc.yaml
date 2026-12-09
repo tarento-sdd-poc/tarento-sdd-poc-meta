@@ -16,15 +16,17 @@ services:
       repo: https://github.com/tarento-sdd-poc/tarento-sdd-poc-meta
 
   # ─── Day-N examples (uncomment when the repo is live) ───────────────────
-  #
-  # <slug>-api:
-  #   stack: python-backend
-  #   description: Core platform microservice
-  #   status: planned
-  #   teams: [<team>]
-  #
-  # <slug>-web:
-  #   stack: nextjs-frontend
-  #   description: Web UI
-  #   status: planned
-  #   teams: [<team>]
+  project-portfolio-api:
+    stack: python-backend
+    description: Project portfolio backend
+    status: planned
+    teams: [tarento-sdd-poc-intent, tarento-sdd-poc-design, tarento-sdd-poc-release, tarento-sdd-poc-housekeeping]
+    links:
+      repo: https://github.com/tarento-sdd-poc/project-portfolio-api
+  project-portfolio-web:
+    stack: nextjs-frontend
+    description: Project portfolio frontend
+    status: planned
+    teams: [tarento-sdd-poc-intent, tarento-sdd-poc-design, tarento-sdd-poc-release, tarento-sdd-poc-housekeeping]
+    links:
+      repo: https://github.com/tarento-sdd-poc/project-portfolio-web
