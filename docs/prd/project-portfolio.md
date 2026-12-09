@@ -8,11 +8,10 @@ repo: tarento-sdd-poc/tarento-sdd-poc-meta
 role: product-manager
 lane: pm
 model: claude-opus-5-5
-candidate: 1
 supersedes: null
 ---
 
-# PRD — project-portfolio (candidate 1)
+# PRD — project-portfolio
 
 ## summary
 
@@ -20,6 +19,7 @@ supersedes: null
 - **Shape:** catalogue-first (PDC-02): one searchable project record with two visibility tiers (PDC-03). Onboarding, induction and commercials are later initiatives on the same record.
 - **Data:** records in the app's server store; roles and project membership synced from the company directory only; usage logged as role, event type, filters, project opened and time — no user id and no search text (PDC-04, PDC-14).
 - **Decided in readiness:** record maintainers are delivery leadership (any record) and project members (their own project) — no one outside the cleared tier sees a client name (PDC-12); the coverage reference list carries no client name and no project name, only project key, status and as-of date (PDC-07, PDC-15); the PM accepts building on the untested main claim (PDC-13); the usage log keeps no search text, so no client name reaches the product owner or administrators through it (PDC-14); project keys are assumed to carry no client name, confirmed by the prd gate, with an app-issued alias as the fallback (ASM-06, PDC-16).
+- **Promoted:** after five readiness rounds the PM promoted this shape (PDC-17), accepting one risk at the cap: the app repo is not yet in the service catalogue (OPQ-03, PDC-18). A rival that reads roles live from the directory with no stored copy was named by the red team and not drafted (PDC-19).
 - **Adjacent changes:** none — no live PRD exists. **Supersedes:** none.
 - **Open assumptions:** the main claim (ASM-01, tested at release, risk accepted by the PM); client contracts allow internal naming (ASM-02), the directory holds roles and membership (ASM-03), a backfill owner exists (ASM-04, kill), a reference list exists (ASM-05), project keys carry no client name (ASM-06) — all due by the prd gate.
 
@@ -207,6 +207,7 @@ Not applicable: repeat for CAP-01, CAP-02 (reading the same thing twice changes 
 | ASM-04 | A named owner commits to backfilling 5 years of project records | none | REQ-07, REQ-14 | 80% coverage is unreachable; the kill line is likely hit — do not build | Delivery leadership, prd gate | open |
 | ASM-05 | A list of client projects active or closed in the last 5 years exists in PMO or finance records | none | REQ-14 | Delivery leadership compiles and signs one before launch; until then coverage shows "unknown" | Delivery leadership, prd gate | open |
 | ASM-06 | Project keys are opaque identifiers assigned by the directory and PMO records; they carry no client name or client abbreviation | none | REQ-15, REQ-17 | The usage log and the reference list store an app-issued alias instead of the key; delivery leadership keeps the key-to-alias map outside the app (PDC-16) | IT / directory admin and delivery leadership, prd gate | open |
+| ASM-07 | Pre-sales will open a named record in at least 10 of 13 weeks (the red-team assumption, the same claim as ASM-01) | none | REQ-05, REQ-15 | Kill at day 90: fewer than 4 of 13 weeks | PM, release | overridden — the PM promotes with this untested and confirms it at release (PDC-17) |
 
 ## decisions
 
@@ -228,6 +229,9 @@ Not applicable: repeat for CAP-01, CAP-02 (reading the same thing twice changes 
 | PDC-14 | Whether the usage log keeps search text | stop keeping it / keep it and accept the exposure / keep it with client-name matches masked | Stop keeping search text: the log keeps role, event type, filters applied, project key opened and time, with no user id | Pre-sales may type a client name; the log's readers are outside the cleared tier, and neither success measure uses search text | readiness, "Should the usage log keep what people type into search?" |
 | PDC-15 | What the reference list carries to name a project | keep project name, checked against names in records / drop the project name / keep the name for delivery leadership only | Drop the project name: the list carries project key, status and as-of date only; delivery leadership keeps the key-to-name map outside the app | A name check against existing records cannot see projects that have no record yet, which are the ones coverage counts; coverage needs only a count | readiness, "What may the reference list carry to name a project?" |
 | PDC-16 | Whether a project key can carry a client name | assume keys are opaque, fallback alias / app-issued alias always / accept keys may carry a client name | Assume project keys are opaque (ASM-06), confirmed at the prd gate; if false, the usage log and the reference list use an app-issued alias | The usage log and the reference list store keys read by people outside the cleared tier; a quick check of existing keys settles it, and the alias is the named fallback | readiness, "Can a project key carry a client name?" |
+| PDC-17 | Which candidate is promoted | candidate 1 / neither — revise | Promote this shape | The PM chose to promote; readiness found every material row passing | promote |
+| PDC-18 | How the readiness loop ends at its round cap | accept / extend / upstream / stop | Accept: the app repo is not yet in the service catalogue (OPQ-03); it is added before grounding | Only a non-material row (seams match the catalogue) was left and revising this PRD cannot fix it | readiness, "Round 5 is the cap: how does this loop end?" |
+| PDC-19 | Red-team verdict | rival: read roles and membership live from the directory, no stored copy / skip | A rival was named and not drafted; this shape stands | The PM accepted at the cap and promoted; the rival would remove the stored directory copy and its 24 h sync | promote |
 
 **Challenge** (carried from the outline):
 
@@ -261,125 +265,615 @@ Not applicable: repeat for CAP-01, CAP-02 (reading the same thing twice changes 
 
 ```json
 {
-  "id": "project-portfolio", "candidate": 1, "supersedes": null,
-  "read": ["docs/outline/project-portfolio.md", "docs/readiness/project-portfolio/questions.md", "docs/readiness/project-portfolio/report.md", "config/service-catalog-tarento-sdd-poc.yaml"],
-  "outline_questions": ["Q1", "Q2", "Q3", "Q4", "Q5"],
+  "id": "project-portfolio",
+  "supersedes": null,
+  "read": [
+    "docs/outline/project-portfolio.md",
+    "docs/readiness/project-portfolio/questions.md",
+    "docs/readiness/project-portfolio/report.md",
+    "config/service-catalog-tarento-sdd-poc.yaml"
+  ],
+  "outline_questions": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q5"
+  ],
   "ids": {
     "caps": [
-      {"id": "CAP-01", "journeys": ["JRN-01", "JRN-02"]},
-      {"id": "CAP-02", "journeys": ["JRN-01", "JRN-02", "JRN-05"]},
-      {"id": "CAP-03", "journeys": ["JRN-03"]},
-      {"id": "CAP-04", "journeys": ["JRN-01", "JRN-02", "JRN-05"]},
-      {"id": "CAP-05", "journeys": ["JRN-01", "JRN-04"]}
+      {
+        "id": "CAP-01",
+        "journeys": [
+          "JRN-01",
+          "JRN-02"
+        ]
+      },
+      {
+        "id": "CAP-02",
+        "journeys": [
+          "JRN-01",
+          "JRN-02",
+          "JRN-05"
+        ]
+      },
+      {
+        "id": "CAP-03",
+        "journeys": [
+          "JRN-03"
+        ]
+      },
+      {
+        "id": "CAP-04",
+        "journeys": [
+          "JRN-01",
+          "JRN-02",
+          "JRN-05"
+        ]
+      },
+      {
+        "id": "CAP-05",
+        "journeys": [
+          "JRN-01",
+          "JRN-04"
+        ]
+      }
     ],
     "reqs": [
-      {"id": "REQ-01", "cap": "CAP-01", "evidence": "live", "journeys": ["JRN-01", "JRN-02"]},
-      {"id": "REQ-02", "cap": "CAP-01", "evidence": "unit", "journeys": ["JRN-02"]},
-      {"id": "REQ-03", "cap": "CAP-01", "evidence": "live", "journeys": ["JRN-01"]},
-      {"id": "REQ-04", "cap": "CAP-01", "evidence": "live", "journeys": ["JRN-01"]},
-      {"id": "REQ-05", "cap": "CAP-02", "evidence": "live", "journeys": ["JRN-01", "JRN-05"]},
-      {"id": "REQ-06", "cap": "CAP-02", "evidence": "unit", "journeys": ["JRN-02", "JRN-05"]},
-      {"id": "REQ-07", "cap": "CAP-03", "evidence": "unit", "journeys": ["JRN-03"]},
-      {"id": "REQ-08", "cap": "CAP-03", "evidence": "unit", "journeys": ["JRN-03"]},
-      {"id": "REQ-09", "cap": "CAP-03", "evidence": "unit", "journeys": ["JRN-03"]},
-      {"id": "REQ-10", "cap": "CAP-03", "evidence": "live", "journeys": ["JRN-03"]},
-      {"id": "REQ-11", "cap": "CAP-04", "evidence": "live", "journeys": ["JRN-05"]},
-      {"id": "REQ-12", "cap": "CAP-04", "evidence": "unit", "journeys": ["JRN-01", "JRN-02"]},
-      {"id": "REQ-13", "cap": "CAP-04", "evidence": "unit", "journeys": ["JRN-01", "JRN-02"]},
-      {"id": "REQ-14", "cap": "CAP-05", "evidence": "live", "journeys": ["JRN-04"]},
-      {"id": "REQ-15", "cap": "CAP-05", "evidence": "unit", "journeys": ["JRN-01", "JRN-04"]},
-      {"id": "REQ-16", "cap": "CAP-02", "evidence": "live", "journeys": ["JRN-01", "JRN-02"]},
-      {"id": "REQ-17", "cap": "CAP-05", "evidence": "unit", "journeys": ["JRN-04"]}
+      {
+        "id": "REQ-01",
+        "cap": "CAP-01",
+        "evidence": "live",
+        "journeys": [
+          "JRN-01",
+          "JRN-02"
+        ]
+      },
+      {
+        "id": "REQ-02",
+        "cap": "CAP-01",
+        "evidence": "unit",
+        "journeys": [
+          "JRN-02"
+        ]
+      },
+      {
+        "id": "REQ-03",
+        "cap": "CAP-01",
+        "evidence": "live",
+        "journeys": [
+          "JRN-01"
+        ]
+      },
+      {
+        "id": "REQ-04",
+        "cap": "CAP-01",
+        "evidence": "live",
+        "journeys": [
+          "JRN-01"
+        ]
+      },
+      {
+        "id": "REQ-05",
+        "cap": "CAP-02",
+        "evidence": "live",
+        "journeys": [
+          "JRN-01",
+          "JRN-05"
+        ]
+      },
+      {
+        "id": "REQ-06",
+        "cap": "CAP-02",
+        "evidence": "unit",
+        "journeys": [
+          "JRN-02",
+          "JRN-05"
+        ]
+      },
+      {
+        "id": "REQ-07",
+        "cap": "CAP-03",
+        "evidence": "unit",
+        "journeys": [
+          "JRN-03"
+        ]
+      },
+      {
+        "id": "REQ-08",
+        "cap": "CAP-03",
+        "evidence": "unit",
+        "journeys": [
+          "JRN-03"
+        ]
+      },
+      {
+        "id": "REQ-09",
+        "cap": "CAP-03",
+        "evidence": "unit",
+        "journeys": [
+          "JRN-03"
+        ]
+      },
+      {
+        "id": "REQ-10",
+        "cap": "CAP-03",
+        "evidence": "live",
+        "journeys": [
+          "JRN-03"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "cap": "CAP-04",
+        "evidence": "live",
+        "journeys": [
+          "JRN-05"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "cap": "CAP-04",
+        "evidence": "unit",
+        "journeys": [
+          "JRN-01",
+          "JRN-02"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "cap": "CAP-04",
+        "evidence": "unit",
+        "journeys": [
+          "JRN-01",
+          "JRN-02"
+        ]
+      },
+      {
+        "id": "REQ-14",
+        "cap": "CAP-05",
+        "evidence": "live",
+        "journeys": [
+          "JRN-04"
+        ]
+      },
+      {
+        "id": "REQ-15",
+        "cap": "CAP-05",
+        "evidence": "unit",
+        "journeys": [
+          "JRN-01",
+          "JRN-04"
+        ]
+      },
+      {
+        "id": "REQ-16",
+        "cap": "CAP-02",
+        "evidence": "live",
+        "journeys": [
+          "JRN-01",
+          "JRN-02"
+        ]
+      },
+      {
+        "id": "REQ-17",
+        "cap": "CAP-05",
+        "evidence": "unit",
+        "journeys": [
+          "JRN-04"
+        ]
+      }
     ],
-    "journeys": ["JRN-01", "JRN-02", "JRN-03", "JRN-04", "JRN-05"],
+    "journeys": [
+      "JRN-01",
+      "JRN-02",
+      "JRN-03",
+      "JRN-04",
+      "JRN-05"
+    ],
     "contracts": [
-      {"id": "CTR-01", "provider": "company-directory", "consumer": "portfolio-app"},
-      {"id": "CTR-02", "provider": "pmo-finance-records", "consumer": "portfolio-app"}
+      {
+        "id": "CTR-01",
+        "provider": "company-directory",
+        "consumer": "portfolio-app"
+      },
+      {
+        "id": "CTR-02",
+        "provider": "pmo-finance-records",
+        "consumer": "portfolio-app"
+      }
     ],
     "open_questions": [
-      {"id": "OPQ-02", "owner": "PM", "blocking": false, "required_by": "spec", "default": "Usage log 400 days; directory data removed within 24 h of leaving the directory"},
-      {"id": "OPQ-03", "owner": "Tech lead", "blocking": false, "required_by": "spec", "default": "One new app repo, added to the service catalog before grounding"}
+      {
+        "id": "OPQ-02",
+        "owner": "PM",
+        "blocking": false,
+        "required_by": "spec",
+        "default": "Usage log 400 days; directory data removed within 24 h of leaving the directory"
+      },
+      {
+        "id": "OPQ-03",
+        "owner": "Tech lead",
+        "blocking": false,
+        "required_by": "spec",
+        "default": "One new app repo, added to the service catalog before grounding"
+      }
     ]
   },
   "negative_paths": {
-    "CAP-01": {"error": "REQ-04", "empty": "REQ-03", "unavailable": "REQ-04",
-               "waiting": {"req": "REQ-04", "bound": "10 s"},
-               "repeat": "n/a: reading the same search twice changes nothing",
-               "unauthorized": "REQ-13", "partial": "REQ-04"},
-    "CAP-02": {"error": "REQ-16", "empty": "n/a: only complete records are shown outside maintainers",
-               "unavailable": "REQ-16", "waiting": {"req": "REQ-16", "bound": "10 s"},
-               "repeat": "n/a: opening a record twice changes nothing",
-               "unauthorized": "REQ-06", "partial": "REQ-12"},
-    "CAP-03": {"error": "REQ-08", "empty": "REQ-07", "unavailable": "REQ-10",
-               "waiting": {"req": "REQ-10", "bound": "10 s"}, "repeat": "REQ-09",
-               "unauthorized": "REQ-07", "partial": "REQ-07"},
-    "CAP-04": {"error": "REQ-12", "empty": "REQ-12", "unavailable": "REQ-12",
-               "waiting": {"req": "REQ-11", "bound": "24 h"},
-               "repeat": "n/a: each sync applies the directory's current state, so repeating it changes nothing",
-               "unauthorized": "REQ-13", "partial": "REQ-12"},
-    "CAP-05": {"error": "REQ-14", "empty": "REQ-15", "unavailable": "REQ-15",
-               "waiting": "n/a: the report reads stored counts; page speed is in nfr",
-               "repeat": "n/a: the measure counts weeks, so repeated opens in one week count once",
-               "unauthorized": "REQ-14", "partial": "REQ-15"}
+    "CAP-01": {
+      "error": "REQ-04",
+      "empty": "REQ-03",
+      "unavailable": "REQ-04",
+      "waiting": {
+        "req": "REQ-04",
+        "bound": "10 s"
+      },
+      "repeat": "n/a: reading the same search twice changes nothing",
+      "unauthorized": "REQ-13",
+      "partial": "REQ-04"
+    },
+    "CAP-02": {
+      "error": "REQ-16",
+      "empty": "n/a: only complete records are shown outside maintainers",
+      "unavailable": "REQ-16",
+      "waiting": {
+        "req": "REQ-16",
+        "bound": "10 s"
+      },
+      "repeat": "n/a: opening a record twice changes nothing",
+      "unauthorized": "REQ-06",
+      "partial": "REQ-12"
+    },
+    "CAP-03": {
+      "error": "REQ-08",
+      "empty": "REQ-07",
+      "unavailable": "REQ-10",
+      "waiting": {
+        "req": "REQ-10",
+        "bound": "10 s"
+      },
+      "repeat": "REQ-09",
+      "unauthorized": "REQ-07",
+      "partial": "REQ-07"
+    },
+    "CAP-04": {
+      "error": "REQ-12",
+      "empty": "REQ-12",
+      "unavailable": "REQ-12",
+      "waiting": {
+        "req": "REQ-11",
+        "bound": "24 h"
+      },
+      "repeat": "n/a: each sync applies the directory's current state, so repeating it changes nothing",
+      "unauthorized": "REQ-13",
+      "partial": "REQ-12"
+    },
+    "CAP-05": {
+      "error": "REQ-14",
+      "empty": "REQ-15",
+      "unavailable": "REQ-15",
+      "waiting": "n/a: the report reads stored counts; page speed is in nfr",
+      "repeat": "n/a: the measure counts weeks, so repeated opens in one week count once",
+      "unauthorized": "REQ-14",
+      "partial": "REQ-15"
+    }
   },
-  "success": {"counted_by": "actor",
-              "counted": "(a) share of client projects active or closed in the last 5 years with a complete record entered by maintainers; (b) weeks in which a pre-sales user opens at least one full record",
-              "threshold": "(a) >= 80%; (b) >= 10 of 13 weeks; kill: < 50% or < 4 of 13",
-              "window": "first 90 days after launch", "lands_in": "pm-notes"},
+  "success": {
+    "counted_by": "actor",
+    "counted": "(a) share of client projects active or closed in the last 5 years with a complete record entered by maintainers; (b) weeks in which a pre-sales user opens at least one full record",
+    "threshold": "(a) >= 80%; (b) >= 10 of 13 weeks; kill: < 50% or < 4 of 13",
+    "window": "first 90 days after launch",
+    "lands_in": "pm-notes"
+  },
   "data_flows": [
-    {"data": "project records including client name and full summary", "from": "record maintainers", "to": "server-store",
-     "who_can_see": "full: cleared tier (maintainers are inside it); anonymised: all employees", "retention": "while the app is in service", "basis": "not-personal", "decision": "PDC-04"},
-    {"data": "employee identity, roles and project membership", "from": "company directory", "to": "server-store",
-     "who_can_see": "the app for tier decisions; app administrators", "retention": "removed within 24 h of leaving the directory", "basis": "legitimate-interest", "decision": "PDC-04"},
-    {"data": "usage events: role, event type, filters applied, project key opened, time; no user id, no search text", "from": "portfolio app", "to": "log",
-     "who_can_see": "product owner and app administrators", "retention": "400 days", "basis": "legitimate-interest", "decision": "PDC-04"},
-    {"data": "reference list of client projects (key, status, as-of date; no project name, no client name)", "from": "delivery leadership", "to": "server-store",
-     "who_can_see": "delivery leadership, product owner, app administrators", "retention": "until replaced; as-of dates kept in report history", "basis": "not-personal", "decision": "PDC-15"}
+    {
+      "data": "project records including client name and full summary",
+      "from": "record maintainers",
+      "to": "server-store",
+      "who_can_see": "full: cleared tier (maintainers are inside it); anonymised: all employees",
+      "retention": "while the app is in service",
+      "basis": "not-personal",
+      "decision": "PDC-04"
+    },
+    {
+      "data": "employee identity, roles and project membership",
+      "from": "company directory",
+      "to": "server-store",
+      "who_can_see": "the app for tier decisions; app administrators",
+      "retention": "removed within 24 h of leaving the directory",
+      "basis": "legitimate-interest",
+      "decision": "PDC-04"
+    },
+    {
+      "data": "usage events: role, event type, filters applied, project key opened, time; no user id, no search text",
+      "from": "portfolio app",
+      "to": "log",
+      "who_can_see": "product owner and app administrators",
+      "retention": "400 days",
+      "basis": "legitimate-interest",
+      "decision": "PDC-04"
+    },
+    {
+      "data": "reference list of client projects (key, status, as-of date; no project name, no client name)",
+      "from": "delivery leadership",
+      "to": "server-store",
+      "who_can_see": "delivery leadership, product owner, app administrators",
+      "retention": "until replaced; as-of dates kept in report history",
+      "basis": "not-personal",
+      "decision": "PDC-15"
+    }
   ],
   "untrusted_input": [
-    {"input": "record fields entered by maintainers", "used_where": "rendered to employees in both tiers", "handling": "escaped", "decision": "PDC-10"},
-    {"input": "anonymised summary", "used_where": "rendered to all employees", "handling": "validated", "decision": "PDC-10"},
-    {"input": "search text", "used_where": "rendered back to the searcher; not stored", "handling": "escaped", "decision": "PDC-10"},
-    {"input": "directory roles and membership", "used_where": "stored; decides tier", "handling": "validated", "decision": "PDC-10"},
-    {"input": "reference list rows", "used_where": "stored; counted in the adoption report; carries no name", "handling": "validated", "decision": "PDC-10"}
+    {
+      "input": "record fields entered by maintainers",
+      "used_where": "rendered to employees in both tiers",
+      "handling": "escaped",
+      "decision": "PDC-10"
+    },
+    {
+      "input": "anonymised summary",
+      "used_where": "rendered to all employees",
+      "handling": "validated",
+      "decision": "PDC-10"
+    },
+    {
+      "input": "search text",
+      "used_where": "rendered back to the searcher; not stored",
+      "handling": "escaped",
+      "decision": "PDC-10"
+    },
+    {
+      "input": "directory roles and membership",
+      "used_where": "stored; decides tier",
+      "handling": "validated",
+      "decision": "PDC-10"
+    },
+    {
+      "input": "reference list rows",
+      "used_where": "stored; counted in the adoption report; carries no name",
+      "handling": "validated",
+      "decision": "PDC-10"
+    }
   ],
-  "nfr": {"areas": {"security": "specified", "reliability": "specified", "performance": "specified",
-                    "observability": "specified", "privacy": "specified", "migration": "n/a",
-                    "rollback": "specified", "operations": "specified"}},
+  "nfr": {
+    "areas": {
+      "security": "specified",
+      "reliability": "specified",
+      "performance": "specified",
+      "observability": "specified",
+      "privacy": "specified",
+      "migration": "n/a",
+      "rollback": "specified",
+      "operations": "specified"
+    }
+  },
   "adjacent": [],
   "exposures": [
-    {"what": "client name and full project summary", "who": "pre-sales, delivery leadership and members of that project (record maintainers are drawn from these)", "decision": "PDC-12"},
-    {"what": "industry, domain, tech stack, period, status and anonymised summary", "who": "all employees including interns and contractors", "decision": "PDC-03"}
+    {
+      "what": "client name and full project summary",
+      "who": "pre-sales, delivery leadership and members of that project (record maintainers are drawn from these)",
+      "decision": "PDC-12"
+    },
+    {
+      "what": "industry, domain, tech stack, period, status and anonymised summary",
+      "who": "all employees including interns and contractors",
+      "decision": "PDC-03"
+    }
   ],
   "assumptions": [
-    {"id": "ASM-01", "evidence": "assumed", "kills_shape": true, "confirm_by": {"who": "PM", "stage": "release"}, "status": "overridden", "status_note": "The PM accepts building on the untested main claim and confirms it at release by the day-90 measure (PDC-13)."},
-    {"id": "ASM-02", "evidence": "none", "kills_shape": false, "confirm_by": {"who": "Legal / contracts", "stage": "prd-gate"}, "status": "open"},
-    {"id": "ASM-03", "evidence": "none", "kills_shape": false, "confirm_by": {"who": "IT / directory admin", "stage": "prd-gate"}, "status": "open"},
-    {"id": "ASM-04", "evidence": "none", "kills_shape": true, "confirm_by": {"who": "delivery leadership", "stage": "prd-gate"}, "status": "open"},
-    {"id": "ASM-05", "evidence": "none", "kills_shape": false, "confirm_by": {"who": "delivery leadership", "stage": "prd-gate"}, "status": "open"},
-    {"id": "ASM-06", "evidence": "none", "kills_shape": false, "confirm_by": {"who": "IT / directory admin", "stage": "prd-gate"}, "status": "open"}
+    {
+      "id": "ASM-01",
+      "evidence": "assumed",
+      "kills_shape": true,
+      "confirm_by": {
+        "who": "PM",
+        "stage": "release"
+      },
+      "status": "overridden",
+      "status_note": "The PM accepts building on the untested main claim and confirms it at release by the day-90 measure (PDC-13)."
+    },
+    {
+      "id": "ASM-02",
+      "evidence": "none",
+      "kills_shape": false,
+      "confirm_by": {
+        "who": "Legal / contracts",
+        "stage": "prd-gate"
+      },
+      "status": "open"
+    },
+    {
+      "id": "ASM-03",
+      "evidence": "none",
+      "kills_shape": false,
+      "confirm_by": {
+        "who": "IT / directory admin",
+        "stage": "prd-gate"
+      },
+      "status": "open"
+    },
+    {
+      "id": "ASM-04",
+      "evidence": "none",
+      "kills_shape": true,
+      "confirm_by": {
+        "who": "delivery leadership",
+        "stage": "prd-gate"
+      },
+      "status": "open"
+    },
+    {
+      "id": "ASM-05",
+      "evidence": "none",
+      "kills_shape": false,
+      "confirm_by": {
+        "who": "delivery leadership",
+        "stage": "prd-gate"
+      },
+      "status": "open"
+    },
+    {
+      "id": "ASM-06",
+      "evidence": "none",
+      "kills_shape": false,
+      "confirm_by": {
+        "who": "IT / directory admin",
+        "stage": "prd-gate"
+      },
+      "status": "open"
+    },
+    {
+      "id": "ASM-07",
+      "evidence": "none",
+      "kills_shape": true,
+      "confirm_by": {
+        "who": "PM",
+        "stage": "release"
+      },
+      "status": "overridden",
+      "status_note": "The PM promotes with the weekly-use claim untested and confirms it at release by the day-90 measure (PDC-17)."
+    }
   ],
   "decisions": [
-    {"id": "PDC-01", "kind": "scope", "source_stage": "outline", "q": "Q1"},
-    {"id": "PDC-02", "kind": "shape", "source_stage": "outline", "q": "Q2"},
-    {"id": "PDC-03", "kind": "exposure", "source_stage": "outline", "q": "Q3"},
-    {"id": "PDC-04", "kind": "data-flow", "source_stage": "outline", "q": "Q4"},
-    {"id": "PDC-05", "kind": "exposure", "source_stage": "outline", "q": "Q4"},
-    {"id": "PDC-06", "kind": "success", "source_stage": "outline", "q": "Q5"},
-    {"id": "PDC-07", "kind": "data-flow", "source_stage": "readiness", "q": "Q2"},
-    {"id": "PDC-08", "kind": "user-visible", "source_stage": "write-prd"},
-    {"id": "PDC-09", "kind": "user-visible", "source_stage": "write-prd"},
-    {"id": "PDC-10", "kind": "security-handling", "source_stage": "write-prd"},
-    {"id": "PDC-11", "kind": "user-visible", "source_stage": "write-prd"},
-    {"id": "PDC-12", "kind": "exposure", "source_stage": "readiness", "q": "Q1"},
-    {"id": "PDC-13", "kind": "success", "source_stage": "readiness", "q": "Q3"},
-    {"id": "PDC-14", "kind": "exposure", "source_stage": "readiness", "q": "Q4"},
-    {"id": "PDC-15", "kind": "data-flow", "source_stage": "readiness", "q": "Q5"},
-    {"id": "PDC-16", "kind": "exposure", "source_stage": "readiness", "q": "Q6"}
+    {
+      "id": "PDC-01",
+      "kind": "scope",
+      "source_stage": "outline",
+      "q": "Q1"
+    },
+    {
+      "id": "PDC-02",
+      "kind": "shape",
+      "source_stage": "outline",
+      "q": "Q2"
+    },
+    {
+      "id": "PDC-03",
+      "kind": "exposure",
+      "source_stage": "outline",
+      "q": "Q3"
+    },
+    {
+      "id": "PDC-04",
+      "kind": "data-flow",
+      "source_stage": "outline",
+      "q": "Q4"
+    },
+    {
+      "id": "PDC-05",
+      "kind": "exposure",
+      "source_stage": "outline",
+      "q": "Q4"
+    },
+    {
+      "id": "PDC-06",
+      "kind": "success",
+      "source_stage": "outline",
+      "q": "Q5"
+    },
+    {
+      "id": "PDC-07",
+      "kind": "data-flow",
+      "source_stage": "readiness",
+      "q": "Q2"
+    },
+    {
+      "id": "PDC-08",
+      "kind": "user-visible",
+      "source_stage": "write-prd"
+    },
+    {
+      "id": "PDC-09",
+      "kind": "user-visible",
+      "source_stage": "write-prd"
+    },
+    {
+      "id": "PDC-10",
+      "kind": "security-handling",
+      "source_stage": "write-prd"
+    },
+    {
+      "id": "PDC-11",
+      "kind": "user-visible",
+      "source_stage": "write-prd"
+    },
+    {
+      "id": "PDC-12",
+      "kind": "exposure",
+      "source_stage": "readiness",
+      "q": "Q1"
+    },
+    {
+      "id": "PDC-13",
+      "kind": "success",
+      "source_stage": "readiness",
+      "q": "Q3"
+    },
+    {
+      "id": "PDC-14",
+      "kind": "exposure",
+      "source_stage": "readiness",
+      "q": "Q4"
+    },
+    {
+      "id": "PDC-15",
+      "kind": "data-flow",
+      "source_stage": "readiness",
+      "q": "Q5"
+    },
+    {
+      "id": "PDC-16",
+      "kind": "exposure",
+      "source_stage": "readiness",
+      "q": "Q6"
+    },
+    {
+      "id": "PDC-17",
+      "kind": "promote",
+      "source_stage": "promote"
+    },
+    {
+      "id": "PDC-18",
+      "kind": "prd-escalation",
+      "source_stage": "readiness",
+      "q": "Q7"
+    },
+    {
+      "id": "PDC-19",
+      "kind": "red-team-skip",
+      "source_stage": "promote"
+    }
   ],
-  "challenge": {"C1": "asked", "C2": "settled", "C3": "asked", "C4": "asked",
-                "C5": "settled", "C6": "asked", "C7": "asked"},
-  "promote": null,
-  "handoff": {"stage": "write-prd", "outcome": "pass", "next": "run-readiness"}
+  "challenge": {
+    "C1": "asked",
+    "C2": "settled",
+    "C3": "asked",
+    "C4": "asked",
+    "C5": "settled",
+    "C6": "asked",
+    "C7": "asked"
+  },
+  "promote": {
+    "q": "Q8",
+    "chosen_n": 1,
+    "readiness_recommended": 1,
+    "why": "A \u2014 Promote candidate 1",
+    "answers": []
+  },
+  "handoff": {
+    "stage": "write-prd",
+    "outcome": "promoted",
+    "next": "prd-pr-action",
+    "forge": {
+      "title": "prd: project-portfolio",
+      "body-from": "docs/prd/project-portfolio.md",
+      "includable": [
+        "docs/prd/project-portfolio.md",
+        "docs/readiness/project-portfolio/report.md",
+        "docs/readiness/project-portfolio/questions.md"
+      ]
+    }
+  }
 }
 ```
