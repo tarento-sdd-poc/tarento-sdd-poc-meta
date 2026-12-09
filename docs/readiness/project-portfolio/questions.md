@@ -84,3 +84,20 @@
 - answer: A — Drop the project name from the list. It carries project key, status and as-of date only. Rejected rows are listed back by key.
 - round: 2
 - applies-to: 1
+
+## Q6 of 6 — Can a project key carry a client name?
+
+- question: Should the PRD state that project keys are opaque identifiers with no client name, so the usage log and the reference list stay free of client identity?
+- scenario: The usage log (requirement REQ-15, usage event) and the reference list (requirement REQ-17, load the reference list; contract CTR-02, reference-list load) store project keys, and the product owner and app administrators read both. The key is whatever the company directory and PMO records use (contract CTR-01, directory read, says the key on the record matches the directory's). Keys like "ACME-PAY-2023" are common practice, and the PRD never says Tarento's are not like that. If a key can carry a client name, the rule "no one outside the cleared tier sees a client name" (decision PDC-12, who maintains records), and the reasons behind decisions PDC-14 (no search text in the log) and PDC-15 (no project name in the list), would not hold. The PRD cannot settle this alone, because it decides who sees client identity.
+- example: "ASM-06: Project keys are opaque identifiers assigned by the directory and PMO records. They carry no client name or client abbreviation. Confirmed by IT / directory admin and delivery leadership at the prd gate. If a key is found to carry a client name, the usage log and the reference list use an app-issued alias instead of the key, and delivery leadership keeps the key-to-alias map outside the app."
+- recommendation: A — It costs one assumption that the prd gate can confirm with a quick look at existing keys, and it names its fallback (B) if the check fails. B adds build work for a risk that may not exist, and C undoes the guarantee you chose in Q1, Q4 and Q5.
+- options:
+  - A: Record an assumption (ASM-06): project keys are opaque identifiers with no client name. IT / directory admin and delivery leadership confirm it at the prd gate. If it is false, the default is the app-issued alias in B.. Pros: Cheap, and it matches how assumptions ASM-02 (client contracts) to ASM-05 (reference list exists) are handled. The exposure list and PDC-12 stay as written.. Cons: It depends on a fact about systems outside the app. Nothing in the app enforces it..
+  - B: The app issues its own opaque alias per project. The usage log and the reference list store the alias, never the directory key. Delivery leadership holds the key-to-alias map outside the app.. Pros: "No client name" becomes true by construction, with no outside fact to rely on.. Cons: Adds a mapping step. The key matching in CTR-01 and the record's key constraint would change. More to build..
+  - C: Accept that keys may carry a client name. Record it as an exposure to the product owner and administrators, and amend PDC-12 with an exception.. Pros: No new build or assumption. Keys stay readable in the report.. Cons: Two groups outside the cleared tier can see client names. This reopens what Q1, Q4 and Q5 closed..
+- raiser: product-manager
+- blocks: true
+- kind: exposure
+- answer: A — Record an assumption (ASM-06): project keys are opaque identifiers with no client name. IT / directory admin and delivery leadership confirm it at the prd gate. If it is false, the default is the app-issued alias in B.
+- round: 4
+- applies-to: 1
